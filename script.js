@@ -7,6 +7,274 @@
  */
 
 const MENU_DATA_URL = "data/menu.json";
+const TRANSLATIONS_URL = "data/menu.en.json";
+const SIGNATURE_CATEGORY_ID = "gorynych-dishes";
+const VENUE_TIME_ZONE = "Europe/Kyiv";
+const LANG_KEY = "gorynych-lang";
+const ORDER_KEY = "gorynych-order";
+const MAX_ORDER_QTY = 99;
+const SIDEBAR_BREAKPOINT = 1100;
+// Draft preview: admin.html opens the site as index.html?preview=1.
+const IS_PREVIEW = new URLSearchParams(location.search).has("preview");
+const ADMIN_DRAFT_KEY = "gorynych-admin-draft";
+const ADMIN_IMAGE_DB = "gorynych-admin";
+const previewImages = new Map();
+
+/** In preview, photos not published yet come from the admin panel's local storage. */
+function assetUrl(path) {
+  return previewImages.get(path) || path;
+}
+
+/** Photos uploaded through the admin panel have no AVIF copy (browsers can't encode it). */
+function hasAvif(image) {
+  return !image.startsWith("upload-");
+}
+
+/* ---------------------------------------------------------------------- */
+/* Language                                                               */
+/* ---------------------------------------------------------------------- */
+
+const I18N = {
+  uk: {
+    metaTitle: "Art-Pub Gorynych | Меню — Чернігів, просп. Перемоги, 104",
+    metaDescription: "Меню Art-Pub Gorynych у Чернігові: страви з мангалу, закуски, салати, дошки на компанію, пиво, вина, коктейлі та фірмові наливки. Перегляньте ціни онлайн.",
+    skipLink: "Перейти до меню",
+    homeLabel: "Art-Pub Gorynych — на початок меню",
+    contactsLabel: "Контакти",
+    instagramLabel: "Instagram Art-Pub Gorynych (відкриється в новій вкладці)",
+    switchLang: "Switch to English",
+    eyebrow: "Меню ресторану",
+    pricesShort: "ціни у грн",
+    bookTable: "Забронювати стіл",
+    route: "Маршрут",
+    review: "Відгук у Google",
+    photosLabel: "Фото страв",
+    altBurger: "Фірмовий бургер «Горинич»",
+    altBoard: "Дошка на компанію",
+    altSeafood: "Асорті морепродуктів",
+    altLamb: "Каре ягняти",
+    controlsLabel: "Пошук і фільтри меню",
+    searchLabel: "Пошук у меню",
+    searchPlaceholder: "Пошук: страва, інгредієнт",
+    clearSearch: "Очистити пошук",
+    filtersLabel: "Фільтри меню",
+    filterAll: "Все меню",
+    filterFood: "Страви",
+    filterDrinks: "Бар",
+    filterPhoto: "З фото",
+    filterUnder200: "До 200 ₴",
+    filterCompany: "На компанію",
+    filterBeer: "До пива",
+    filterCocktails: "Коктейлі",
+    filterDesserts: "Десерти",
+    resetFilters: "Скинути",
+    categoriesLabel: "Категорії меню",
+    itemsLabel: "Позиції меню",
+    pricesNote: "Ціни у гривнях.",
+    backToTop: "Повернутися нагору",
+    callAria: "Зателефонувати",
+    openUntil: "Відчинено до {time}",
+    closedUntil: "Зачинено · відкриємось о {time}",
+    signature: "Фірмове",
+    found: "Знайдено",
+    nothingFound: "Нічого не знайдено",
+    emptyHint: "Спробуйте інший запит або очистіть пошук.",
+    emptyReset: "Очистити пошук та фільтри",
+    portionNote: "Об’єм порцій уточнюється.",
+    pendingPrice: "Уточнюється",
+    askPrice: "уточнюйте",
+    priceFor: "{price} гривень за {unit}",
+    close: "Закрити",
+    ingredients: "Склад",
+    askIngredients: "Склад уточнюйте у персоналу.",
+    photosOfItem: "Фотографії позиції",
+    photoN: "Фото {n}",
+    itemDetails: "Деталі позиції меню",
+    menuUnavailable: "Меню тимчасово недоступне",
+    retry: "Спробувати ще раз",
+    errorCorrupt: "Дані меню пошкоджені. Спробуйте оновити сторінку.",
+    errorEmpty: "У файлі меню немає доступних позицій.",
+    errorNetwork: "Перевірте з'єднання з інтернетом і спробуйте ще раз.",
+    menuUpdated: "Меню оновлено {date}",
+    myOrder: "Моє замовлення",
+    orderAdd: "Додати до замовлення",
+    orderLess: "Прибрати одну",
+    orderMore: "Додати ще одну",
+    orderChoose: "Обрати порцію",
+    orderTotal: "Разом",
+    orderNote: "Це не онлайн-замовлення. Покажіть список офіціанту. Сума орієнтовна.",
+    orderClear: "Очистити список",
+    orderClearConfirm: "Точно очистити?",
+  },
+  en: {
+    metaTitle: "Art-Pub Gorynych | Menu — Chernihiv, 104 Peremohy Ave",
+    metaDescription: "Art-Pub Gorynych menu in Chernihiv: charcoal grill, starters, salads, boards to share, beer, wine, cocktails and house infusions. See prices online.",
+    skipLink: "Skip to menu",
+    homeLabel: "Art-Pub Gorynych — back to the top of the menu",
+    contactsLabel: "Contacts",
+    instagramLabel: "Art-Pub Gorynych on Instagram (opens in a new tab)",
+    switchLang: "Перейти на українську",
+    eyebrow: "Restaurant menu",
+    pricesShort: "prices in UAH",
+    bookTable: "Book a table",
+    route: "Directions",
+    review: "Google review",
+    photosLabel: "Dish photos",
+    altBurger: "Gorynych signature burger",
+    altBoard: "Board to share",
+    altSeafood: "Seafood platter",
+    altLamb: "Rack of lamb",
+    controlsLabel: "Menu search and filters",
+    searchLabel: "Search the menu",
+    searchPlaceholder: "Search: dish, ingredient",
+    clearSearch: "Clear search",
+    filtersLabel: "Menu filters",
+    filterAll: "Full menu",
+    filterFood: "Food",
+    filterDrinks: "Bar",
+    filterPhoto: "With photo",
+    filterUnder200: "Under 200 ₴",
+    filterCompany: "To share",
+    filterBeer: "With beer",
+    filterCocktails: "Cocktails",
+    filterDesserts: "Desserts",
+    resetFilters: "Reset",
+    categoriesLabel: "Menu sections",
+    itemsLabel: "Menu items",
+    pricesNote: "Prices in Ukrainian hryvnias (UAH).",
+    backToTop: "Back to top",
+    callAria: "Call",
+    openUntil: "Open until {time}",
+    closedUntil: "Closed · opens at {time}",
+    signature: "Signature",
+    found: "Found",
+    nothingFound: "Nothing found",
+    emptyHint: "Try another search or clear it.",
+    emptyReset: "Clear search and filters",
+    portionNote: "Please ask about portion sizes.",
+    pendingPrice: "To be confirmed",
+    askPrice: "ask staff",
+    priceFor: "{price} hryvnias for {unit}",
+    close: "Close",
+    ingredients: "Ingredients",
+    askIngredients: "Please ask staff about ingredients.",
+    photosOfItem: "Item photos",
+    photoN: "Photo {n}",
+    itemDetails: "Menu item details",
+    menuUnavailable: "The menu is temporarily unavailable",
+    retry: "Try again",
+    errorCorrupt: "The menu data is damaged. Please reload the page.",
+    errorEmpty: "The menu has no available items.",
+    errorNetwork: "Check your internet connection and try again.",
+    menuUpdated: "Menu updated {date}",
+    myOrder: "My order",
+    orderAdd: "Add to order",
+    orderLess: "Remove one",
+    orderMore: "Add one more",
+    orderChoose: "Choose a portion",
+    orderTotal: "Total",
+    orderNote: "This is not an online order. Show this list to your server. The total is approximate.",
+    orderClear: "Clear the list",
+    orderClearConfirm: "Clear it for sure?",
+  },
+};
+
+const EN_UNITS = { "г": "g", "кг": "kg", "мл": "ml", "л": "l", "пляшка": "bottle" };
+
+function readStored(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null; // private mode or blocked storage: the menu still works
+  }
+}
+
+function writeStored(key, value) {
+  try {
+    if (value === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, value);
+  } catch {
+    // Same as above: the choice just won't survive a reload.
+  }
+}
+
+function readLanguage() {
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if (fromUrl === "en" || fromUrl === "uk") return fromUrl;
+  return readStored(LANG_KEY) === "en" ? "en" : "uk";
+}
+
+let lang = readLanguage();
+let translations = null;
+
+function t(key, values = {}) {
+  const text = I18N[lang][key] ?? I18N.uk[key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+}
+
+/** Translations are keyed by the exact Ukrainian text, so edited text simply stays Ukrainian until translated. */
+function tr(text) {
+  return lang === "en" && translations && text ? translations[text] ?? text : text;
+}
+
+/** "0,3 л" becomes "0.3 l" in English. */
+function localizeUnit(value = "") {
+  if (lang !== "en") return value;
+  return String(value)
+    .replace(/(\d),(\d)/g, "$1.$2")
+    .replace(/(^|[\s\d/])(пляшка|мл|кг|л|г)(?=$|[\s/])/g, (match, before, unit) => before + EN_UNITS[unit]);
+}
+
+function applyStaticText() {
+  document.documentElement.lang = lang;
+  document.title = t("metaTitle");
+  document.querySelector('meta[name="description"]')?.setAttribute("content", t("metaDescription"));
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = canonical.href.split("?")[0] + (lang === "en" ? "?lang=en" : "");
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
+  const langSwitch = document.getElementById("langSwitch");
+  langSwitch.textContent = lang === "en" ? "UK" : "EN";
+  langSwitch.lang = lang === "en" ? "uk" : "en";
+  langSwitch.setAttribute("aria-label", t("switchLang"));
+}
+
+/** A failed download leaves the visitor with the Ukrainian menu rather than an error. */
+async function loadTranslations() {
+  if (lang !== "en" || translations) return;
+  try {
+    const response = await fetch(TRANSLATIONS_URL, { cache: "no-cache" });
+    if (!response.ok) throw new Error(String(response.status));
+    translations = await response.json();
+  } catch (error) {
+    console.warn("English menu is unavailable:", error);
+    lang = "uk";
+    applyStaticText();
+  }
+}
+
+function localizeMenu(source) {
+  if (lang !== "en") return source;
+  return {
+    ...source,
+    categories: source.categories.map((category) => ({
+      ...category,
+      name: tr(category.name),
+      note: localizeUnit(tr(category.note)),
+      items: category.items.map((item) => ({
+        ...item,
+        name: tr(item.name),
+        description: tr(item.description),
+        ingredients: tr(item.ingredients),
+        menuGroup: tr(item.menuGroup),
+        // Guests may search by the Ukrainian name they saw on the printed menu.
+        aliases: [...(item.aliases || []), item.name],
+      })),
+    })),
+  };
+}
 
 const els = {
   menuGrid: document.getElementById("menuGrid"),
@@ -19,89 +287,45 @@ const els = {
   resetFilters: document.getElementById("resetFilters"),
   backToTop: document.getElementById("backToTop"),
   brand: document.querySelector(".brand"),
-  quickTabs: [...document.querySelectorAll(".quick-tabs button")],
+  quickTabs: [...document.querySelectorAll(".quick-tabs button[data-filter]")],
   modal: document.getElementById("itemModal"),
   modalDialog: document.getElementById("itemModalDialog"),
+  openStatus: document.getElementById("openStatus"),
+  orderBar: document.getElementById("orderBar"),
+  langSwitch: document.getElementById("langSwitch"),
 };
 
-function ensureHostedControls() {
-  if (!els.menuUpdated) {
-    const introMeta = document.querySelector(".intro-meta");
-    if (introMeta) {
-      const updated = document.createElement("span");
-      updated.id = "menuUpdated";
-      updated.textContent = "оновлення меню";
-      introMeta.append(updated);
-      els.menuUpdated = updated;
-    }
-  }
-
-  const quickTabs = document.querySelector(".quick-tabs");
-  const extraFilters = [
-    ["under-200", "До 200 ₴"],
-    ["for-company", "На компанію"],
-    ["beer", "До пива"],
-    ["cocktails", "Коктейлі"],
-    ["desserts", "Десерти"],
-    ["unknown", "Невідоме"],
-  ];
-  extraFilters.forEach(([filter, label]) => {
-    if (!quickTabs || quickTabs.querySelector(`[data-filter="${filter}"]`)) return;
-    const button = document.createElement("button");
-    button.type = "button";
-    button.dataset.filter = filter;
-    button.setAttribute("aria-pressed", "false");
-    button.textContent = label;
-    quickTabs.append(button);
-  });
-  els.quickTabs = [...document.querySelectorAll(".quick-tabs button")];
-
-  if (!els.resetFilters && quickTabs) {
-    const reset = document.createElement("button");
-    reset.type = "button";
-    reset.className = "reset-filters";
-    reset.id = "resetFilters";
-    reset.disabled = true;
-    reset.textContent = "Очистити фільтри";
-    quickTabs.parentElement?.append(reset);
-    els.resetFilters = reset;
-  }
-
-  if (!els.backToTop) {
-    const backToTop = document.createElement("button");
-    backToTop.type = "button";
-    backToTop.className = "back-to-top";
-    backToTop.id = "backToTop";
-    backToTop.hidden = true;
-    backToTop.setAttribute("aria-label", "Повернутися нагору");
-    backToTop.innerHTML = "↑ <span>Нагору</span>";
-    document.body.append(backToTop);
-    els.backToTop = backToTop;
-  }
-}
-
-ensureHostedControls();
-
+let rawMenu = null;
 let menu = null;
+let modalMode = null;
+let modalItemId = null;
+let order = readOrder();
 let activeFilter = location.hash === "#unknown" ? "unknown" : "all";
 let searchTerm = "";
 let debounceHandle = null;
-let revealObserver = null;
 let navObserver = null;
 let lastFocusedBeforeModal = null;
+let initialHashPending = true;
 
 /* ---------------------------------------------------------------------- */
 /* Text normalisation & search                                            */
 /* ---------------------------------------------------------------------- */
 
-/** Normalises Cyrillic/Latin text for forgiving search matching. */
+/**
+ * Normalises text for forgiving matching: case, diacritics and quotes are
+ * ignored, and Ukrainian/Russian spellings of a word match each other
+ * ("коктейли" finds "Коктейлі").
+ */
 function normalize(value = "") {
   return value
     .toString()
     .toLocaleLowerCase("uk-UA")
     .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[̀-ͯ]/g, "")
     .replace(/[«»"'`’‘ʼ]/g, "")
+    .replace(/[іы]/g, "и")
+    .replace(/[єэ]/g, "е")
+    .replace(/ґ/g, "г")
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -122,14 +346,14 @@ function itemMatchesSearch(category, item, term) {
       ...(item.aliases || []),
       item.description,
       item.ingredients,
-      ...(item.photos || []).map((photo) => photo.source),
       item.weight,
       String(item.price ?? ""),
     ]
       .filter(Boolean)
       .join(" ")
   );
-  return haystack.includes(term);
+  // Every word must match, in any order.
+  return term.split(" ").every((word) => haystack.includes(word));
 }
 
 function itemMatchesFilter(category, item) {
@@ -184,10 +408,6 @@ function escapeHtml(value = "") {
     .replace(/'/g, "&#39;");
 }
 
-function priceLabel(price) {
-  return escapeHtml(String(price ?? "—"));
-}
-
 function renderNav(categories) {
   const activeId = categories[0]?.id;
   els.sectionNav.innerHTML = categories
@@ -203,69 +423,89 @@ function renderNav(categories) {
       `
     )
     .join("");
-
-  els.sectionNav.querySelectorAll("button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const target = document.getElementById(button.dataset.target);
-      setActiveNavButton(button.dataset.target);
-      scrollToMenuSection(target, prefersReducedMotion() ? "auto" : "smooth");
-      history.replaceState(null, "", `#${button.dataset.target}`);
-    });
-  });
 }
 
+els.sectionNav.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-target]");
+  if (!button) return;
+  const target = document.getElementById(button.dataset.target);
+  setActiveNavButton(button.dataset.target);
+  scrollToMenuSection(target, prefersReducedMotion() ? "instant" : "smooth");
+  history.replaceState(null, "", `#${button.dataset.target}`);
+});
+
 function setActiveNavButton(targetId) {
+  let activeButton = null;
   els.sectionNav.querySelectorAll("button").forEach((el) => {
     const isActive = el.dataset.target === targetId;
     el.classList.toggle("active", isActive);
     el.setAttribute("aria-current", isActive ? "true" : "false");
+    if (isActive) activeButton = el;
   });
-  const navContainer = els.sectionNav.closest(".section-nav");
-  const button = [...els.sectionNav.querySelectorAll('button')]
-    .find(element => element.dataset.target === targetId);
-  if (!button || !navContainer) return;
-  // Scroll only the category list. scrollIntoView also moves the page and
-  // can cancel a long menu jump when the observer highlights a new section.
-  const horizontal = window.matchMedia('(max-width: 1100px)').matches;
-  const scroller = horizontal ? els.sectionNav : navContainer;
-  const bounds = scroller.getBoundingClientRect();
-  const rect = button.getBoundingClientRect();
-  if (horizontal) {
-    if (rect.left < bounds.left + 8) scroller.scrollLeft += rect.left - bounds.left - 8;
-    else if (rect.right > bounds.right - 8) scroller.scrollLeft += rect.right - bounds.right + 8;
+  if (!activeButton) return;
+  // Scroll only the category list. scrollIntoView would also move the page and
+  // could cancel a long menu jump when the observer highlights a new section.
+  if (window.innerWidth <= SIDEBAR_BREAKPOINT) {
+    const scroller = els.sectionNav;
+    const bounds = scroller.getBoundingClientRect();
+    const rect = activeButton.getBoundingClientRect();
+    scroller.scrollLeft += rect.left - bounds.left - (bounds.width - rect.width) / 2;
   } else {
+    const scroller = els.sectionNav.closest(".section-nav");
+    const bounds = scroller.getBoundingClientRect();
+    const rect = activeButton.getBoundingClientRect();
     if (rect.top < bounds.top + 8) scroller.scrollTop += rect.top - bounds.top - 8;
     else if (rect.bottom > bounds.bottom - 8) scroller.scrollTop += rect.bottom - bounds.bottom + 8;
   }
 }
 
-function renderItem(category, item) {
+/** Splits "120 / 160" + "0,3 / 0,5 л" into pairs, or returns null if they don't line up. */
+function getPriceBreakdown(item) {
+  const priceParts = String(item.price ?? "").trim().split(/\s*\/\s*/).filter(Boolean);
+  const unitParts = String(item.weight ?? "").split(/\s*\/\s*/).filter(Boolean);
+  if (priceParts.length < 2 || priceParts.length !== unitParts.length) return null;
+  const sharedUnit = unitParts.at(-1)?.match(/\s(мл|л|кг|г)$/)?.[1];
+  return priceParts.map((price, index) => ({
+    price,
+    unit: sharedUnit && /^\d+(?:[.,]\d+)?$/.test(unitParts[index])
+      ? `${unitParts[index]} ${sharedUnit}`
+      : unitParts[index],
+  }));
+}
+
+function renderItem(item) {
   const hasImage = Boolean(item.image);
   const headingTag = item.menuGroup ? "h4" : "h3";
   const photo = hasImage
     ? `<picture class="item-photo-wrap">
-        <source srcset="assets/dishes/thumbs/${item.image}.avif" type="image/avif">
-        <source srcset="assets/dishes/thumbs/${item.image}.webp 480w, assets/dishes/${item.image}.webp 960w"
-          sizes="(max-width: 760px) 92px, 128px" type="image/webp">
-        <img class="item-photo" src="assets/dishes/${item.image}.jpg" alt="${escapeHtml(item.name)}"
+        ${hasAvif(item.image) ? `<source srcset="assets/dishes/thumbs/${item.image}.avif" type="image/avif">` : ""}
+        <source srcset="${assetUrl(`assets/dishes/thumbs/${item.image}.webp`)}" type="image/webp">
+        <img class="item-photo" src="${assetUrl(`assets/dishes/${item.image}.jpg`)}" alt=""
           loading="lazy" decoding="async"
           onerror="this.closest('.item-photo-wrap')?.classList.add('img-broken')"
           width="${item.imgW || 400}" height="${item.imgH || 400}">
       </picture>`
     : "";
+  // When the price already lists its portions, repeating them below is noise.
+  const showWeight = item.weight && !getPriceBreakdown(item);
+  const orderMarkup = orderControl(item);
 
   return `
-    <article class="menu-item ${hasImage ? "" : "no-photo"}" data-item-id="${escapeHtml(item.id)}" tabindex="0" role="button"
-      aria-label="Детальніше: ${escapeHtml(item.name)}">
+    <article class="menu-item ${hasImage ? "" : "no-photo"}" data-item-id="${escapeHtml(item.id)}">
       ${photo}
       <div class="item-body">
         <div class="item-top">
-          <${headingTag} class="item-name">${escapeHtml(item.name)}</${headingTag}>
+          <${headingTag} class="item-name"><button type="button" class="item-open" aria-haspopup="dialog">${escapeHtml(item.name)}</button></${headingTag}>
           ${priceMarkup(item)}
         </div>
         ${item.description ? `<p class="item-desc">${escapeHtml(item.description)}</p>` : ""}
-        ${item.weight ? `<div class="item-meta"><span>${escapeHtml(item.weight)}</span></div>` : ""}
-        ${item.portionNote ? `<p class="item-desc">Об’єм порцій уточнюється.</p>` : ""}
+        ${item.portionNote ? `<p class="item-desc">${escapeHtml(t("portionNote"))}</p>` : ""}
+        ${showWeight || orderMarkup
+          ? `<div class="item-foot">
+              ${showWeight ? `<p class="item-meta">${escapeHtml(localizeUnit(item.weight))}</p>` : "<span></span>"}
+              ${orderMarkup ? `<div class="item-order">${orderMarkup}</div>` : ""}
+            </div>`
+          : ""}
       </div>
     </article>
   `;
@@ -279,70 +519,62 @@ function renderCategoryItems(category) {
       ? `<h3 class="menu-group-heading">${escapeHtml(group)}</h3>`
       : "";
     previousGroup = group;
-    return heading + renderItem(category, item);
+    return heading + renderItem(item);
   }).join("");
 }
 
 function priceMarkup(item) {
-  if (item.pending) return `<span class="item-price pending-price">Уточнюється</span>`;
-  const rawPrice = String(item.price ?? "уточнюйте").trim();
-  const priceParts = rawPrice.split(/\s*\/\s*/).filter(Boolean);
-  const unitParts = String(item.weight ?? "").split(/\s*\/\s*/).filter(Boolean);
-  const sharedUnit = unitParts.at(-1)?.match(/\s(мл|л|кг|г)$/)?.[1];
-  if (sharedUnit) {
-    unitParts.forEach((part, index) => {
-      if (/^\d+(?:[.,]\d+)?$/.test(part)) unitParts[index] = `${part} ${sharedUnit}`;
-    });
-  }
+  if (item.pending) return `<span class="item-price no-currency">${escapeHtml(t("pendingPrice"))}</span>`;
 
-  if (priceParts.length > 1 && priceParts.length === unitParts.length) {
-    const ariaLabel = priceParts
-      .map((price, index) => `${price} гривень за ${unitParts[index]}`)
-      .join("; ");
+  const breakdown = getPriceBreakdown(item);
+  if (breakdown) {
+    const ariaLabel = breakdown.map(({ price, unit }) => t("priceFor", { price, unit: localizeUnit(unit) })).join("; ");
     return `
-      <span class="item-price price-breakdown" aria-label="${escapeHtml(ariaLabel)}">
-        ${priceParts
-          .map(
-            (price, index) => `
+      <span class="item-price price-breakdown" role="img" aria-label="${escapeHtml(ariaLabel)}">
+        ${breakdown
+          .map(({ price, unit }) => `
               <span class="price-part">
                 <b>${escapeHtml(price)}</b>
-                <small>${escapeHtml(unitParts[index])}</small>
-              </span>`
-          )
+                <small>${escapeHtml(localizeUnit(unit))}</small>
+              </span>`)
           .join("")}
       </span>`;
   }
 
-  return `<span class="item-price">${priceLabel(rawPrice)}</span>`;
+  const storedPrice = String(item.price ?? "").trim();
+  const rawPrice = !storedPrice || storedPrice === "уточнюйте" ? t("askPrice") : storedPrice;
+  // Only real amounts get the ₴ sign ("уточнюйте ₴" would be nonsense).
+  const isAmount = /\d/.test(rawPrice);
+  return `<span class="item-price ${isAmount ? "" : "no-currency"}">${escapeHtml(rawPrice)}</span>`;
 }
 
 function renderStats(categories) {
+  // Counts help only after narrowing the menu by a filter.
+  if (activeFilter === "all" || searchTerm.trim()) {
+    els.stats.textContent = "";
+    return;
+  }
   const itemCount = categories.reduce((sum, c) => sum + c.items.length, 0);
-  const photoCount = categories.reduce(
-    (sum, c) => sum + c.items.filter((item) => item.image).length,
-    0
-  );
-  els.stats.innerHTML = `
-    <span>${itemCount} ${pluralizeResults(itemCount)}</span>
-    <span>${photoCount} з фото</span>
-    <span>${categories.length} ${pluralizeWords(categories.length, "розділ", "розділи", "розділів")}</span>
-  `;
+  els.stats.textContent = itemCount
+    ? `${itemCount} ${pluralizeResults(itemCount)} · ${categories.length} ${lang === "en" ? (categories.length === 1 ? "section" : "sections") : pluralizeWords(categories.length, "розділ", "розділи", "розділів")}`
+    : "";
 }
 
 function renderSearchStatus(term, resultCount) {
-  if (!term) {
+  const hasTerm = Boolean(term.trim());
+  els.searchClear.hidden = !term;
+  if (!hasTerm) {
     els.searchStatus.textContent = "";
-    els.searchClear.hidden = true;
     return;
   }
-  els.searchClear.hidden = false;
   els.searchStatus.textContent =
     resultCount > 0
-      ? `Знайдено: ${resultCount} ${pluralizeResults(resultCount)}`
-      : "Нічого не знайдено";
+      ? `${t("found")}: ${resultCount} ${pluralizeResults(resultCount)}`
+      : t("nothingFound");
 }
 
 function pluralizeResults(n) {
+  if (lang === "en") return n === 1 ? "item" : "items";
   return pluralizeWords(n, "позиція", "позиції", "позицій");
 }
 
@@ -370,22 +602,15 @@ function updateFilterAvailability() {
     );
     if (filter === activeFilter) activeFilterAvailable = hasMatch;
     button.disabled = !hasMatch;
-    button.setAttribute("aria-disabled", String(!hasMatch));
   });
 
   // A search can make the currently selected filter empty. Returning to
   // "all" keeps the visitor from being stranded on a disabled active tab.
   if (!activeFilterAvailable) {
     activeFilter = "all";
-    els.quickTabs.forEach((button) => {
-      const isActive = button.dataset.filter === "all";
-      button.classList.toggle("active", isActive);
-      button.setAttribute("aria-pressed", String(isActive));
-    });
+    syncQuickTabs();
   }
-  if (els.resetFilters) {
-    els.resetFilters.disabled = !searchTerm && activeFilter === "all";
-  }
+  els.resetFilters.hidden = !searchTerm.trim() && activeFilter === "all";
 }
 
 function renderSections() {
@@ -398,24 +623,26 @@ function renderSections() {
 
   if (!categories.length) {
     els.sectionNav.innerHTML = "";
+    els.sectionNav.closest(".section-nav").hidden = true;
     els.menuGrid.innerHTML = `
       <div class="empty">
-        <p class="empty-title">Нічого не знайдено</p>
-        <p class="empty-hint">Спробуйте інший запит або очистіть пошук.</p>
-        <button type="button" class="empty-reset" id="emptyResetBtn">Очистити пошук та фільтри</button>
+        <p class="empty-title">${escapeHtml(t("nothingFound"))}</p>
+        <p class="empty-hint">${escapeHtml(t("emptyHint"))}</p>
+        <button type="button" class="empty-reset" id="emptyResetBtn">${escapeHtml(t("emptyReset"))}</button>
       </div>`;
-    document.getElementById("emptyResetBtn")?.addEventListener("click", resetMenuView);
-    revealObserver?.disconnect();
+    document.getElementById("emptyResetBtn")?.addEventListener("click", () => resetMenuView());
     navObserver?.disconnect();
     return;
   }
 
+  els.sectionNav.closest(".section-nav").hidden = false;
   renderNav(categories);
   els.menuGrid.innerHTML = categories
     .map(
       (category) => `
-        <section class="menu-section" id="${escapeHtml(category.id)}" aria-labelledby="${escapeHtml(category.id)}-heading">
+        <section class="menu-section ${category.id === SIGNATURE_CATEGORY_ID ? "is-signature" : ""}" id="${escapeHtml(category.id)}" aria-labelledby="${escapeHtml(category.id)}-heading">
           <div class="section-head">
+            ${category.id === SIGNATURE_CATEGORY_ID ? `<p class="section-eyebrow">${escapeHtml(t("signature"))}</p>` : ""}
             <h2 id="${escapeHtml(category.id)}-heading">${escapeHtml(category.name)}</h2>
             <p>${escapeHtml(category.note || "")}</p>
           </div>
@@ -427,60 +654,47 @@ function renderSections() {
     )
     .join("");
 
-  setupRevealObserver();
   setupNavHighlightObserver();
-  applyHashOnRender(categories);
+  if (initialHashPending) {
+    initialHashPending = false;
+    applyHashOnRender(categories);
+  }
 }
 
 /* ---------------------------------------------------------------------- */
-/* Observers                                                              */
+/* Scrolling                                                              */
 /* ---------------------------------------------------------------------- */
 
 function prefersReducedMotion() {
   return window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 }
 
-function scrollToMenuSection(target, behavior = "auto") {
-  if (!target) return;
-  // Reveal transforms must not change the destination while scrolling.
-  target.style.transition = "none";
-  target.classList.add("is-visible");
-  target.style.transform = "none";
-  updateHeaderHeight();
-  // Wrapped filters change the sticky header height on desktop.
-  const stickyBottom = Math.max(0, ...[...document.querySelectorAll('.topbar, .controls, .section-nav')].map(element => {
-    const style = getComputedStyle(element);
-    if (style.position !== 'sticky') return 0;
-    // The desktop category sidebar does not overlap menu content.
-    if (element.classList.contains('section-nav') && window.innerWidth > 1100) return 0;
-    return (parseFloat(style.top) || 0) + element.getBoundingClientRect().height;
-  }));
-  target.style.scrollMarginTop = `${stickyBottom + 14}px`;
-  target.scrollIntoView({ block: 'start', behavior });
+function isSticky(element) {
+  return element && getComputedStyle(element).position === "sticky";
 }
 
-function setupRevealObserver() {
-  revealObserver?.disconnect();
-  const sectionEls = [...document.querySelectorAll(".menu-section")];
+/** Height covered at the top of the screen by bars that stay in place. */
+function stickyInset({ includeCategoryBar = true } = {}) {
+  const selectors = [".topbar", ".controls"];
+  if (includeCategoryBar && window.innerWidth <= SIDEBAR_BREAKPOINT) selectors.push(".section-nav");
+  return selectors.reduce((sum, selector) => {
+    const element = document.querySelector(selector);
+    return isSticky(element) ? sum + element.getBoundingClientRect().height : sum;
+  }, 0);
+}
 
-  if (!("IntersectionObserver" in window)) {
-    sectionEls.forEach((el) => el.classList.add("is-visible"));
-    return;
-  }
+function scrollToMenuSection(target, behavior = "instant") {
+  if (!target) return;
+  updateHeaderHeight();
+  target.style.scrollMarginTop = `${stickyInset() + 12}px`;
+  target.scrollIntoView({ block: "start", behavior });
+}
 
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          revealObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-  );
-
-  sectionEls.forEach((el) => revealObserver.observe(el));
+/** After the list changes, return to its start instead of landing mid-menu. */
+function scrollToMenuStart() {
+  const layout = document.querySelector(".menu-layout");
+  const top = layout.getBoundingClientRect().top + window.scrollY - stickyInset({ includeCategoryBar: false });
+  if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" });
 }
 
 function setupNavHighlightObserver() {
@@ -488,20 +702,17 @@ function setupNavHighlightObserver() {
   const sectionEls = [...document.querySelectorAll(".menu-section")];
   if (!sectionEls.length || !("IntersectionObserver" in window)) return;
 
-  const headerHeight = document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
-  const bar = document.querySelector(window.innerWidth <= 1100 ? '.section-nav' : '.controls');
-  const barHeight = bar && getComputedStyle(bar).position === 'sticky' ? bar.getBoundingClientRect().height : 0;
-  const topInset = Math.min(Math.ceil(headerHeight + barHeight), Math.floor(window.innerHeight * 0.55));
+  // A one-pixel line just under the sticky bars: exactly one section crosses
+  // it at a time, so the highlight is right in both scroll directions.
+  const inset = Math.min(Math.ceil(stickyInset()) + 16, Math.floor(window.innerHeight * 0.6));
   navObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        setActiveNavButton(entry.target.id);
+        if (entry.isIntersecting) setActiveNavButton(entry.target.id);
       });
     },
-    { rootMargin: `-${topInset}px 0px -${Math.floor(window.innerHeight * 0.2)}px 0px`, threshold: 0 }
+    { rootMargin: `-${inset}px 0px -${window.innerHeight - inset - 1}px 0px`, threshold: 0 }
   );
-
   sectionEls.forEach((el) => navObserver.observe(el));
 }
 
@@ -523,9 +734,14 @@ function applyHashOnRender(categories) {
 
 window.addEventListener("hashchange", () => {
   const hash = getHashId();
+  if (hash === "unknown" && activeFilter !== "unknown" && menu) {
+    activeFilter = "unknown";
+    syncQuickTabs();
+    renderSections();
+  }
   const target = hash && document.getElementById(hash);
-  if (target) {
-    scrollToMenuSection(target, prefersReducedMotion() ? "auto" : "smooth");
+  if (target?.classList.contains("menu-section")) {
+    scrollToMenuSection(target, prefersReducedMotion() ? "instant" : "smooth");
     setActiveNavButton(hash);
   }
 });
@@ -537,6 +753,12 @@ function getHashId() {
     return decodeURIComponent(rawHash);
   } catch {
     return "";
+  }
+}
+
+function clearCategoryHash() {
+  if (location.hash && activeFilter !== "unknown") {
+    history.replaceState(history.state, "", `${location.pathname}${location.search}`);
   }
 }
 
@@ -557,88 +779,115 @@ function openModal(id) {
   if (!found) return;
   const { category, item } = found;
   const ingredientText = item.ingredients;
-  const photos = item.photos?.length ? item.photos : item.image ? [{image:item.image,width:item.imgW,height:item.imgH}] : [];
-
-  lastFocusedBeforeModal = document.activeElement;
+  const photos = item.photos?.length ? item.photos : item.image ? [{ image: item.image, width: item.imgW, height: item.imgH }] : [];
 
   const photo = item.image
-    ? `<picture class="item-photo-wrap">
-        <source srcset="assets/dishes/${item.image}.webp" type="image/webp">
-        <img src="assets/dishes/${item.image}.jpg" alt="${escapeHtml(item.name)}"
-          onerror="this.closest('.item-photo-wrap')?.classList.add('img-broken')"
-          width="${item.imgW || 800}" height="${item.imgH || 800}">
-      </picture>`
-    : `<div class="modal-photo-fallback" aria-hidden="true"><span>🐉</span></div>`;
+    ? `<div class="modal-photo">
+        <picture class="item-photo-wrap">
+          <source srcset="${assetUrl(`assets/dishes/${item.image}.webp`)}" type="image/webp">
+          <img src="${assetUrl(`assets/dishes/${item.image}.jpg`)}" alt="${escapeHtml(item.name)}"
+            onerror="this.closest('.item-photo-wrap')?.classList.add('img-broken')"
+            width="${item.imgW || 800}" height="${item.imgH || 800}">
+        </picture>
+      </div>`
+    : "";
 
+  els.modalDialog.classList.toggle("has-photo", Boolean(item.image));
+  els.modalDialog.classList.toggle("no-photo", !item.image);
   els.modalDialog.innerHTML = `
-    <button type="button" class="modal-close" id="itemModalClose" aria-label="Закрити">✕</button>
-    <div class="modal-photo">${photo}</div>
-    <div class="modal-body">
-      <p class="modal-category">${escapeHtml(category.name)}</p>
-      <div class="modal-top">
-        <h2 id="itemModalTitle">${escapeHtml(item.name)}</h2>
-        ${priceMarkup(item)}
+    <button type="button" class="modal-close" id="itemModalClose" aria-label="${escapeHtml(t("close"))}">✕</button>
+    <div class="modal-scroll" tabindex="-1">
+      ${photo}
+      <div class="modal-body">
+        <p class="modal-category">${escapeHtml(category.name)}</p>
+        <div class="modal-top">
+          <h2 id="itemModalTitle">${escapeHtml(item.name)}</h2>
+          ${priceMarkup(item)}
+        </div>
+        ${
+          item.description && item.description !== ingredientText
+            ? `<p class="modal-desc">${escapeHtml(item.description)}</p>`
+            : ""
+        }
+        ${
+          ingredientText
+            ? `<p class="modal-ingredients"><strong>${escapeHtml(t("ingredients"))}:</strong> ${escapeHtml(ingredientText)}</p>`
+            : `<p class="modal-ingredients">${escapeHtml(t("askIngredients"))}</p>`
+        }
+        ${item.weight ? `<p class="modal-weight">${escapeHtml(localizeUnit(item.weight))}</p>` : ""}
+        ${item.portionNote ? `<p class="modal-weight">${escapeHtml(t("portionNote"))}</p>` : ""}
+        ${getPortions(item).length ? `<div class="modal-order">${modalOrderMarkup(item)}</div>` : ""}
+        ${photos.length > 1 ? `<div class="photo-gallery" role="group" aria-label="${escapeHtml(t("photosOfItem"))}">${photos.map((entry, index) => `<button type="button" class="gallery-thumb ${index === 0 ? "selected" : ""}" data-photo-index="${index}" aria-pressed="${index === 0}" aria-label="${escapeHtml(t("photoN", { n: index + 1 }))}"><img src="${assetUrl(`assets/dishes/thumbs/${entry.image}.webp`)}" alt="" loading="lazy"></button>`).join("")}</div>` : ""}
       </div>
-      ${
-        item.description && item.description !== ingredientText
-          ? `<p class="modal-desc">${escapeHtml(item.description)}</p>`
-          : ""
-      }
-      ${
-        ingredientText
-          ? `<p class="modal-ingredients"><strong>Склад:</strong> ${escapeHtml(ingredientText)}</p>`
-          : `<p class="modal-ingredients">Склад уточнюйте у персоналу.</p>`
-      }
-      ${item.weight ? `<p class="modal-weight">${escapeHtml(item.weight)}</p>` : ""}
-      ${item.portionNote ? `<p class="modal-weight">Об’єм порцій уточнюється.</p>` : ""}
-      ${item.ingredientsSource ? `<p class="photo-source">Джерело складу: ${escapeHtml(item.ingredientsSource)}.</p>` : ""}
-      ${photos.length ? `<p class="photo-source" id="photoSource">${escapeHtml(photos[0].source || "")}</p>` : ""}
-      ${photos.length > 1 ? `<div class="photo-gallery" aria-label="Фотографії позиції">${photos.map((entry,index)=>`<button type="button" class="gallery-thumb ${index===0?'selected':''}" data-photo-index="${index}" aria-pressed="${index===0}" aria-label="Фото ${index+1}: ${escapeHtml(entry.source || item.name)}"><img src="assets/dishes/thumbs/${entry.image}.webp" alt="" loading="lazy"></button>`).join('')}</div>` : ""}
     </div>
   `;
 
+  modalMode = "item";
+  modalItemId = id;
+  showModal();
+  els.modalDialog.querySelectorAll("[data-photo-index]").forEach((button) => button.addEventListener("click", () => {
+    const entry = photos[Number(button.dataset.photoIndex)];
+    const picture = els.modalDialog.querySelector(".modal-photo picture");
+    if (!picture) return;
+    picture.querySelector("source").srcset = assetUrl(`assets/dishes/${entry.image}.webp`);
+    const img = picture.querySelector("img");
+    img.src = assetUrl(`assets/dishes/${entry.image}.jpg`);
+    img.width = entry.width || 800;
+    img.height = entry.height || 800;
+    picture.classList.remove("img-broken");
+    els.modalDialog.querySelectorAll("[data-photo-index]").forEach((thumb) => {
+      thumb.classList.toggle("selected", thumb === button);
+      thumb.setAttribute("aria-pressed", String(thumb === button));
+    });
+  }));
+}
+
+function showModal() {
+  lastFocusedBeforeModal = document.activeElement;
   els.modal.hidden = false;
   els.modal.removeAttribute("aria-label");
   els.modal.setAttribute("aria-labelledby", "itemModalTitle");
   document.body.classList.add("modal-open");
+  // An extra history entry lets the phone's Back button close the card
+  // instead of leaving the site.
+  history.pushState({ gorynychModal: true }, "");
   document.getElementById("itemModalClose").addEventListener("click", closeModal);
-  els.modalDialog.querySelectorAll('[data-photo-index]').forEach(button=>button.addEventListener('click',()=>{
-    const entry=photos[Number(button.dataset.photoIndex)];
-    const picture=els.modalDialog.querySelector('.modal-photo picture');
-    picture.querySelector('source').srcset=`assets/dishes/${entry.image}.webp`;
-    const img=picture.querySelector('img');img.src=`assets/dishes/${entry.image}.jpg`;
-    img.width=entry.width || 800;img.height=entry.height || 800;
-    picture.classList.remove('img-broken');
-    els.modalDialog.querySelector('#photoSource').textContent=entry.source || '';
-    els.modalDialog.querySelectorAll('[data-photo-index]').forEach(thumb=>{
-      thumb.classList.toggle('selected',thumb===button);thumb.setAttribute('aria-pressed',String(thumb===button));
-    });
-  }));
   els.modalDialog.querySelector(".modal-close")?.focus();
 }
 
-function closeModal() {
+function hideModal() {
+  modalMode = null;
+  modalItemId = null;
   els.modal.hidden = true;
   els.modal.removeAttribute("aria-labelledby");
-  els.modal.setAttribute("aria-label", "Деталі позиції меню");
+  els.modal.setAttribute("aria-label", t("itemDetails"));
   document.body.classList.remove("modal-open");
   els.modalDialog.innerHTML = "";
-  lastFocusedBeforeModal?.focus?.();
+  lastFocusedBeforeModal?.focus?.({ preventScroll: true });
 }
+
+function closeModal() {
+  if (els.modal.hidden) return;
+  if (history.state?.gorynychModal) history.back(); // popstate hides it
+  else hideModal();
+}
+
+window.addEventListener("popstate", () => {
+  if (!els.modal.hidden) hideModal();
+});
 
 els.modal.addEventListener("click", (event) => {
   if (event.target === els.modal) closeModal();
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !els.modal.hidden) closeModal();
-  if (event.key === "Tab" && !els.modal.hidden) trapFocus(event);
+  if (els.modal.hidden) return;
+  if (event.key === "Escape") closeModal();
+  if (event.key === "Tab") trapFocus(event);
 });
 
 function trapFocus(event) {
-  const focusable = els.modalDialog.querySelectorAll(
-    'button, [href], input, [tabindex]:not([tabindex="-1"])'
-  );
+  const focusable = els.modalDialog.querySelectorAll("button, [href], input");
   if (!focusable.length) return;
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
@@ -651,56 +900,298 @@ function trapFocus(event) {
   }
 }
 
+// Native <button>s inside the cards handle Enter/Space through this click too.
 els.menuGrid.addEventListener("click", (event) => {
+  if (event.target.closest(".item-order")) return; // has its own buttons
   const card = event.target.closest(".menu-item");
   if (card) openModal(card.dataset.itemId);
 });
 
-els.menuGrid.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" && event.key !== " ") return;
-  const card = event.target.closest(".menu-item");
-  if (!card) return;
-  event.preventDefault();
-  openModal(card.dataset.itemId);
+/* ---------------------------------------------------------------------- */
+/* "My order": a personal list to show the server; nothing is sent anywhere */
+/* ---------------------------------------------------------------------- */
+
+function readOrder() {
+  try {
+    const saved = JSON.parse(readStored(ORDER_KEY));
+    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveOrder() {
+  writeStored(ORDER_KEY, Object.keys(order).length ? JSON.stringify(order) : null);
+}
+
+/** What can be ordered: one entry per portion. Items without a clear price can't be added. */
+function getPortions(item) {
+  if (item.pending) return [];
+  const breakdown = getPriceBreakdown(item);
+  if (breakdown) {
+    const portions = breakdown.map(({ price, unit }) => ({ unit, price: getPriceNumbers(price)[0] }));
+    return portions.every((portion) => Number.isFinite(portion.price)) ? portions : [];
+  }
+  const prices = getPriceNumbers(item.price);
+  return prices.length === 1 ? [{ unit: "", price: prices[0] }] : [];
+}
+
+function orderQty(key) {
+  const qty = Number(order[key]);
+  return Number.isInteger(qty) && qty > 0 ? qty : 0;
+}
+
+function stepperMarkup(key, name) {
+  const label = escapeHtml(name);
+  return `<span class="order-stepper">
+      <button type="button" class="order-step" data-order-dec="${escapeHtml(key)}" aria-label="${escapeHtml(t("orderLess"))}: ${label}">−</button>
+      <b aria-live="polite">${orderQty(key)}</b>
+      <button type="button" class="order-step" data-order-inc="${escapeHtml(key)}" aria-label="${escapeHtml(t("orderMore"))}: ${label}">+</button>
+    </span>`;
+}
+
+function addButtonMarkup(key, name) {
+  return `<button type="button" class="order-add" data-order-inc="${escapeHtml(key)}" aria-label="${escapeHtml(t("orderAdd"))}: ${escapeHtml(name)}">+</button>`;
+}
+
+/** The control on a menu card. Items with several portions choose one in the quick view. */
+function orderControl(item) {
+  const portions = getPortions(item);
+  if (!portions.length) return "";
+  if (portions.length > 1) {
+    const total = portions.reduce((sum, portion, index) => sum + orderQty(`${item.id}#${index}`), 0);
+    return `<button type="button" class="order-add ${total ? "has-qty" : ""}" data-order-open="${escapeHtml(item.id)}" aria-haspopup="dialog" aria-label="${escapeHtml(t("orderChoose"))}: ${escapeHtml(item.name)}">${total || "+"}</button>`;
+  }
+  const key = `${item.id}#0`;
+  return orderQty(key) ? stepperMarkup(key, item.name) : addButtonMarkup(key, item.name);
+}
+
+function modalOrderMarkup(item) {
+  return getPortions(item)
+    .map((portion, index) => {
+      const key = `${item.id}#${index}`;
+      const name = portion.unit ? `${item.name}, ${localizeUnit(portion.unit)}` : item.name;
+      return `<div class="order-row">
+          <span class="order-row-label">${escapeHtml(portion.unit ? localizeUnit(portion.unit) : t("orderAdd"))} · <b>${portion.price}\u00A0₴</b></span>
+          ${orderQty(key) ? stepperMarkup(key, name) : addButtonMarkup(key, name)}
+        </div>`;
+    })
+    .join("");
+}
+
+/** Current lines, always priced from the live menu. Items no longer on the menu are skipped. */
+function getOrderLines() {
+  return Object.keys(order)
+    .map((key) => {
+      const [id, index] = key.split("#");
+      const item = menu && findItemById(id)?.item;
+      const portion = item && getPortions(item)[Number(index)];
+      const qty = orderQty(key);
+      return portion && qty ? { key, item, portion, qty, sum: portion.price * qty } : null;
+    })
+    .filter(Boolean);
+}
+
+function renderOrderBar() {
+  const lines = getOrderLines();
+  const count = lines.reduce((sum, line) => sum + line.qty, 0);
+  const total = lines.reduce((sum, line) => sum + line.sum, 0);
+  els.orderBar.hidden = count === 0;
+  document.body.classList.toggle("has-order-bar", count > 0);
+  els.orderBar.innerHTML = count
+    ? `<span>${escapeHtml(t("myOrder"))}</span><b class="order-bar-count">${count}</b><b>${total}\u00A0₴</b>`
+    : "";
+}
+
+function orderSheetMarkup() {
+  const lines = getOrderLines();
+  const total = lines.reduce((sum, line) => sum + line.sum, 0);
+  return `
+    <h2 id="itemModalTitle">${escapeHtml(t("myOrder"))}</h2>
+    <ul class="order-list">
+      ${lines.map(({ key, item, portion, sum }) => `
+        <li class="order-line">
+          <div class="order-line-name">
+            ${escapeHtml(item.name)}
+            ${portion.unit ? `<small>${escapeHtml(localizeUnit(portion.unit))}</small>` : ""}
+          </div>
+          ${stepperMarkup(key, item.name)}
+          <b class="order-line-sum">${sum}\u00A0₴</b>
+        </li>`).join("")}
+    </ul>
+    <p class="order-total"><span>${escapeHtml(t("orderTotal"))}</span><b>${total}\u00A0₴</b></p>
+    <p class="order-note">${escapeHtml(t("orderNote"))}</p>
+    <button type="button" class="order-clear" data-order-clear>${escapeHtml(t("orderClear"))}</button>`;
+}
+
+function openOrderSheet() {
+  modalMode = "order";
+  els.modalDialog.classList.remove("has-photo");
+  els.modalDialog.classList.add("no-photo");
+  els.modalDialog.innerHTML = `
+    <button type="button" class="modal-close" id="itemModalClose" aria-label="${escapeHtml(t("close"))}">✕</button>
+    <div class="modal-scroll" tabindex="-1"><div class="modal-body order-sheet" id="orderSheet">${orderSheetMarkup()}</div></div>`;
+  showModal();
+}
+
+/** Redraws only what shows this item, so the page doesn't jump while tapping + and −. */
+function refreshOrderViews(itemId) {
+  const item = findItemById(itemId)?.item;
+  if (item) {
+    document.querySelectorAll(`[data-item-id="${CSS.escape(itemId)}"] .item-order`).forEach((el) => { el.innerHTML = orderControl(item); });
+  }
+  renderOrderBar();
+  if (modalMode === "item" && modalItemId === itemId && item) {
+    els.modalDialog.querySelector(".modal-order").innerHTML = modalOrderMarkup(item);
+  }
+  if (modalMode === "order") {
+    if (getOrderLines().length) document.getElementById("orderSheet").innerHTML = orderSheetMarkup();
+    else closeModal();
+  }
+}
+
+function changeOrder(key, delta) {
+  const qty = Math.min(orderQty(key) + delta, MAX_ORDER_QTY);
+  if (qty > 0) order[key] = qty;
+  else delete order[key];
+  saveOrder();
+  refreshOrderViews(key.split("#")[0]);
+}
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-order-inc], [data-order-dec], [data-order-open], [data-order-clear]");
+  if (!button) return;
+
+  if (button.dataset.orderOpen) {
+    openModal(button.dataset.orderOpen);
+    return;
+  }
+
+  if ("orderClear" in button.dataset) {
+    // Two taps: a whole list shouldn't vanish on one stray touch.
+    if (button.dataset.armed) {
+      order = {};
+      saveOrder();
+      document.querySelectorAll(".item-order").forEach((el) => {
+        const item = findItemById(el.closest("[data-item-id]").dataset.itemId)?.item;
+        if (item) el.innerHTML = orderControl(item);
+      });
+      renderOrderBar();
+      closeModal();
+    } else {
+      button.dataset.armed = "1";
+      button.textContent = t("orderClearConfirm");
+    }
+    return;
+  }
+
+  // Redrawing removes the pressed button, so focus returns to its replacement.
+  const scope = button.closest(".modal-dialog") || button.closest(".menu-item");
+  const key = button.dataset.orderInc || button.dataset.orderDec;
+  const attr = button.dataset.orderInc ? "inc" : "dec";
+  changeOrder(key, attr === "inc" ? 1 : -1);
+  if (scope?.isConnected) {
+    const escaped = CSS.escape(key);
+    (scope.querySelector(`[data-order-${attr}="${escaped}"]`) || scope.querySelector(`[data-order-inc="${escaped}"]`) || scope.querySelector(".modal-close"))?.focus({ preventScroll: true });
+  }
 });
+
+els.orderBar.addEventListener("click", openOrderSheet);
+
+/* ---------------------------------------------------------------------- */
+/* Open / closed status                                                   */
+/* ---------------------------------------------------------------------- */
+
+function parseHours(hours) {
+  const match = String(hours ?? "").match(/^\s*(\d{1,2}):(\d{2})\s*[-–—]\s*(\d{1,2}):(\d{2})\s*$/);
+  if (!match) return null;
+  return { opens: Number(match[1]) * 60 + Number(match[2]), closes: Number(match[3]) * 60 + Number(match[4]), opensText: `${match[1]}:${match[2]}`, closesText: `${match[3]}:${match[4]}` };
+}
+
+/** The venue's clock, not the visitor's: someone abroad still sees Chernihiv hours. */
+function venueMinutes(now) {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: VENUE_TIME_ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+  const value = (type) => Number(parts.find((part) => part.type === type).value);
+  return value("hour") * 60 + value("minute");
+}
+
+function getOpenStatus(hours, now = new Date()) {
+  const parsed = parseHours(hours);
+  if (!parsed || parsed.opens === parsed.closes) return null;
+  const minutes = venueMinutes(now);
+  const isOpen = parsed.opens < parsed.closes
+    ? minutes >= parsed.opens && minutes < parsed.closes
+    : minutes >= parsed.opens || minutes < parsed.closes; // past midnight
+  return { isOpen, time: isOpen ? parsed.closesText : parsed.opensText };
+}
+
+function renderOpenStatus() {
+  let status = null;
+  try {
+    status = getOpenStatus(menu?.meta?.hours);
+  } catch {
+    // Without time zone support the plain hours are still on the page.
+  }
+  els.openStatus.hidden = !status;
+  if (!status) return;
+  els.openStatus.classList.toggle("is-open", status.isOpen);
+  els.openStatus.textContent = t(status.isOpen ? "openUntil" : "closedUntil", { time: status.time });
+}
 
 /* ---------------------------------------------------------------------- */
 /* Controls: search & filters                                             */
 /* ---------------------------------------------------------------------- */
-
-function clearSearch() {
-  resetMenuView({ focusSearch: true });
-}
 
 function syncQuickTabs() {
   els.quickTabs.forEach((tab) => {
     const isActive = tab.dataset.filter === activeFilter;
     tab.classList.toggle("active", isActive);
     tab.setAttribute("aria-pressed", String(isActive));
+    // The service list stays out of the public filters unless opened by its link.
+    if (tab.dataset.filter === "unknown") tab.hidden = !isActive;
   });
 }
 
-function resetMenuView({ focusSearch = false } = {}) {
+function resetMenuView() {
   clearTimeout(debounceHandle);
   searchTerm = "";
   els.search.value = "";
   activeFilter = "all";
   syncQuickTabs();
   renderSections();
-  history.replaceState(null, "", `${location.pathname}${location.search}`);
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  if (focusSearch) els.search.focus();
+  history.replaceState(history.state, "", `${location.pathname}${location.search}`);
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "instant" : "smooth" });
 }
 
-const debouncedRender = debounce(() => renderSections(), 180);
+const debouncedSearchRender = debounce(() => {
+  renderSections();
+  clearCategoryHash();
+  scrollToMenuStart();
+}, 180);
 
 els.search.addEventListener("input", (event) => {
   searchTerm = event.target.value;
-  debouncedRender();
+  els.searchClear.hidden = !searchTerm;
+  debouncedSearchRender();
 });
 
-els.searchClear.addEventListener("click", clearSearch);
-els.resetFilters.addEventListener("click", resetMenuView);
+els.search.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    event.target.blur(); // hides the phone keyboard so results are visible
+  }
+});
+
+// Clears only the text: the chosen filter stays and the page doesn't jump.
+els.searchClear.addEventListener("click", () => {
+  clearTimeout(debounceHandle);
+  searchTerm = "";
+  els.search.value = "";
+  renderSections();
+  els.search.focus();
+});
+
+els.resetFilters.addEventListener("click", () => resetMenuView());
 els.brand.addEventListener("click", (event) => {
   event.preventDefault();
   resetMenuView();
@@ -712,6 +1203,8 @@ els.quickTabs.forEach((button) => {
     activeFilter = button.dataset.filter;
     syncQuickTabs();
     renderSections();
+    clearCategoryHash();
+    scrollToMenuStart();
   });
 });
 
@@ -721,13 +1214,13 @@ els.quickTabs.forEach((button) => {
 
 function renderLoading() {
   els.sectionNav.innerHTML = "";
-  els.stats.innerHTML = "";
+  els.stats.textContent = "";
   els.menuGrid.innerHTML = `
     <div class="loading-state" aria-hidden="true">
       ${Array.from({ length: 3 })
         .map(
           () => `
-        <div class="skeleton-section">
+        <div>
           <div class="skeleton-line skeleton-title"></div>
           <div class="skeleton-grid">
             ${Array.from({ length: 4 }).map(() => `<div class="skeleton-card"></div>`).join("")}
@@ -740,12 +1233,12 @@ function renderLoading() {
 
 function renderError(message) {
   els.sectionNav.innerHTML = "";
-  els.stats.innerHTML = "";
+  els.stats.textContent = "";
   els.menuGrid.innerHTML = `
     <div class="empty error-state">
-      <p class="empty-title">Меню тимчасово недоступне</p>
+      <p class="empty-title">${escapeHtml(t("menuUnavailable"))}</p>
       <p class="empty-hint">${escapeHtml(message)}</p>
-      <button type="button" class="empty-reset" id="retryLoadBtn">Спробувати ще раз</button>
+      <button type="button" class="empty-reset" id="retryLoadBtn">${escapeHtml(t("retry"))}</button>
     </div>`;
   document.getElementById("retryLoadBtn")?.addEventListener("click", init);
 }
@@ -758,7 +1251,7 @@ function validateMenuData(data) {
   const usedItemIds = new Set();
 
   data.categories = data.categories
-    .filter((category) => category && Array.isArray(category.items))
+    .filter((category) => category && Array.isArray(category.items) && category.available !== false)
     .map((category, categoryIndex) => {
       const rawCategoryId = String(category.id ?? "").trim();
       const baseCategoryId = /^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(rawCategoryId)
@@ -829,13 +1322,113 @@ function validateMenuData(data) {
   return data;
 }
 
+function loadPreviewImages() {
+  return new Promise((resolve) => {
+    const open = indexedDB.open(ADMIN_IMAGE_DB, 1);
+    open.onupgradeneeded = () => open.result.createObjectStore("images");
+    open.onerror = () => resolve();
+    open.onsuccess = () => {
+      const store = open.result.transaction("images").objectStore("images");
+      const cursor = store.openCursor();
+      cursor.onerror = () => resolve();
+      cursor.onsuccess = () => {
+        const entry = cursor.result;
+        if (!entry) return resolve();
+        previewImages.set(entry.key, URL.createObjectURL(entry.value));
+        entry.continue();
+      };
+    };
+  });
+}
+
+async function loadPreviewDraft() {
+  const raw = localStorage.getItem(ADMIN_DRAFT_KEY);
+  if (!raw) return null;
+  await loadPreviewImages();
+  const banner = document.createElement("div");
+  banner.className = "preview-banner";
+  banner.textContent = "Попередній перегляд чернетки — відвідувачі цього не бачать";
+  document.body.prepend(banner);
+  return JSON.parse(raw).menu;
+}
+
 async function loadMenu() {
+  if (IS_PREVIEW) {
+    const draft = await loadPreviewDraft();
+    if (draft) return validateMenuData(draft);
+  }
   const response = await fetch(MENU_DATA_URL, { cache: "no-cache" });
   if (!response.ok) {
     throw new Error(`Не вдалося завантажити меню (${response.status}).`);
   }
   const data = await response.json();
   return validateMenuData(data);
+}
+
+function formatPhone(phone) {
+  const ua = phone.match(/^\+380(\d{2})(\d{3})(\d{4})$/);
+  return ua ? `+380 ${ua[1]} ${ua[2]} ${ua[3]}` : phone;
+}
+
+/** Contacts edited in the admin panel: menu.json meta is the single source of truth. */
+function applyVenueInfo(meta = {}) {
+  const setText = (name, value) => {
+    if (!value) return;
+    document.querySelectorAll(`[data-venue="${name}"]`).forEach((el) => { el.textContent = value; });
+  };
+  const hours = String(meta.hours || "").trim().replace(/\s*-\s*/, "–");
+  const address = String(meta.address || "").trim();
+  const city = String(meta.city || "").trim();
+  const phone = String(meta.phone || "").replace(/[^\d+]/g, "");
+  const instagram = String(meta.instagram || "").trim();
+
+  setText("hours", hours);
+  setText("address", tr(address));
+  setText("city", tr(city));
+  if (phone) {
+    setText("phone", formatPhone(phone));
+    document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+      link.href = `tel:${phone}`;
+      if (link.hasAttribute("aria-label")) link.setAttribute("aria-label", `${t("callAria")}: ${formatPhone(phone)}`);
+    });
+  }
+  if (/^https:\/\//.test(instagram)) {
+    document.querySelectorAll('[data-venue-link="instagram"]').forEach((link) => { link.href = instagram; });
+  }
+  if (address) {
+    const query = encodeURIComponent(`${meta.venue || "Art-Pub Gorynych"}, ${address}, ${city}`);
+    document.querySelectorAll('[data-venue-link="map"], [data-venue-link="review"]').forEach((link) => {
+      link.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
+    });
+  }
+  // Optional direct links from the admin panel replace the defaults.
+  const externalLink = (name, url) => {
+    if (!/^https:\/\//.test(String(url || "").trim())) return;
+    document.querySelectorAll(`[data-venue-link="${name}"]`).forEach((link) => {
+      link.href = String(url).trim();
+      link.target = "_blank";
+      link.rel = "noreferrer";
+    });
+  };
+  externalLink("review", meta.reviewUrl);
+  externalLink("booking", meta.bookingUrl);
+
+  // Keep the search-engine card in step with the visible contacts.
+  const ld = document.querySelector('script[type="application/ld+json"]');
+  if (ld) {
+    try {
+      const data = JSON.parse(ld.textContent);
+      if (phone) data.telephone = phone;
+      if (address) data.address.streetAddress = address;
+      if (city) data.address.addressLocality = city;
+      if (/^https:\/\//.test(instagram)) data.sameAs = [instagram];
+      const [opens, closes] = hours.split("–");
+      if (opens && closes) Object.assign(data.openingHoursSpecification, { opens, closes });
+      ld.textContent = JSON.stringify(data);
+    } catch {
+      // A malformed card must never break the menu.
+    }
+  }
 }
 
 function renderMenuUpdatedDate() {
@@ -845,15 +1438,12 @@ function renderMenuUpdatedDate() {
   const date = new Date(`${updated}T00:00:00`);
   if (Number.isNaN(date.getTime())) return;
 
-  els.menuUpdated.textContent = `оновлено ${new Intl.DateTimeFormat("uk-UA", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  }).format(date)}`;
+  els.menuUpdated.textContent = t("menuUpdated", {
+    date: new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "uk-UA", { day: "numeric", month: "long", year: "numeric" }).format(date),
+  }); // uk-UA dates already end with "р."
 }
 
 function updateBackToTop() {
-  if (!els.backToTop) return;
   els.backToTop.hidden = window.scrollY < 520;
 }
 
@@ -867,50 +1457,80 @@ function registerOfflineCache() {
 async function init() {
   renderLoading();
   try {
-    menu = await loadMenu();
+    rawMenu = await loadMenu();
+    await loadTranslations();
+    menu = localizeMenu(rawMenu);
     syncQuickTabs();
-    renderMenuUpdatedDate();
-    renderSections();
-    registerOfflineCache();
+    renderMenuInterface();
+    if (!IS_PREVIEW) registerOfflineCache();
   } catch (error) {
     console.error("Menu load failed:", error);
     renderError(
       error instanceof SyntaxError
-        ? "Дані меню пошкоджені. Спробуйте оновити сторінку."
+        ? t("errorCorrupt")
         : error.message === "Меню порожнє."
-        ? "У файлі меню немає доступних позицій."
-        : "Перевірте з'єднання з інтернетом і спробуйте ще раз."
+        ? t("errorEmpty")
+        : t("errorNetwork")
     );
   }
 }
 
+function renderMenuInterface() {
+  applyVenueInfo(menu.meta);
+  renderMenuUpdatedDate();
+  renderOpenStatus();
+  renderSections();
+  renderOrderBar();
+}
+
+async function setLanguage(next) {
+  lang = next;
+  writeStored(LANG_KEY, next);
+  const url = new URL(location.href);
+  if (next === "en") url.searchParams.set("lang", "en");
+  else url.searchParams.delete("lang");
+  history.replaceState(history.state, "", url);
+  applyStaticText();
+  if (!rawMenu) return;
+  await loadTranslations();
+  menu = localizeMenu(rawMenu);
+  renderMenuInterface();
+}
+
+els.langSwitch.addEventListener("click", () => setLanguage(lang === "en" ? "uk" : "en"));
+
+// Keeps the status right on a phone left open across opening or closing time.
+setInterval(() => { if (menu) renderOpenStatus(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && menu) renderOpenStatus(); });
+
 els.backToTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "instant" : "smooth" });
 });
 window.addEventListener("scroll", updateBackToTop, { passive: true });
 updateBackToTop();
 
 function updateHeaderHeight() {
   const header = document.querySelector(".topbar");
-  if (!header) return;
-  const headerHeight = Math.ceil(header.getBoundingClientRect().height);
   const controls = document.querySelector(".controls");
-  const controlsHeight = controls && getComputedStyle(controls).position === "sticky"
-    ? Math.ceil(controls.getBoundingClientRect().height) : 0;
+  const headerHeight = isSticky(header) ? Math.ceil(header.getBoundingClientRect().height) : 0;
+  const controlsHeight = isSticky(controls) ? Math.ceil(controls.getBoundingClientRect().height) : 0;
   document.documentElement.style.setProperty("--topbar-height", `${headerHeight}px`);
   document.documentElement.style.setProperty("--menu-sticky-offset", `${headerHeight + controlsHeight + 14}px`);
 }
 updateHeaderHeight();
-window.addEventListener('resize', () => {
+
+let resizeHandle = null;
+window.addEventListener("resize", () => {
   updateHeaderHeight();
-  setupNavHighlightObserver();
+  // Phone address bars fire resize constantly while scrolling.
+  clearTimeout(resizeHandle);
+  resizeHandle = setTimeout(setupNavHighlightObserver, 150);
 });
 if ("ResizeObserver" in window) {
   const layoutObserver = new ResizeObserver(updateHeaderHeight);
   layoutObserver.observe(document.querySelector(".topbar"));
   layoutObserver.observe(document.querySelector(".controls"));
-} else {
-  window.addEventListener("resize", updateHeaderHeight);
 }
 
+applyStaticText();
 init();

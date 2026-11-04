@@ -15,6 +15,1219 @@
   },
   "categories": [
     {
+      "id": "gorynych-dishes",
+      "name": "Страви від Горинича",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "grill-kare-iahniaty",
+          "name": "Каре ягняти",
+          "weight": "300 г",
+          "price": "360",
+          "type": "food",
+          "image": "img_0193",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-burher-horynych",
+          "name": "Бургер «Горинич»",
+          "weight": "420/100/50 г",
+          "price": "360",
+          "type": "food",
+          "image": "img_3568",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-burher-z-rvanoiu-svynynoiu",
+          "name": "Бургер з рваною свининою",
+          "weight": "300/100/50 г",
+          "price": "300",
+          "type": "food",
+          "image": "img_9734",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-burher-syrnyi",
+          "name": "Бургер сирний",
+          "weight": "300/100/50 г",
+          "price": "300",
+          "type": "food",
+          "image": "img_9886",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-burher-z-syrom-v-panirovtsi",
+          "name": "Бургер з сиром в паніровці",
+          "weight": "300/100/50 г",
+          "price": "300",
+          "type": "food",
+          "image": "img_0195",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-burher-kuriachyi",
+          "name": "Бургер курячий",
+          "weight": "300/100/50 г",
+          "price": "290",
+          "type": "food",
+          "image": "img_9944",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-burher-svynyna-cheder",
+          "type": "food",
+          "name": "Бургер зі свининою і чеддером",
+          "weight": "300/100/50 г",
+          "price": "320",
+          "menuSource": "Фото 9 · друковане меню"
+        }
+      ]
+    },
+    {
+      "id": "grill",
+      "name": "Блюда із м’яса",
+      "note": "Мангал меню",
+      "type": "food",
+      "items": [
+        {
+          "id": "grill-shashlyk-iz-svynyny",
+          "name": "Шашлик із свинини",
+          "weight": "200 г",
+          "price": "275",
+          "type": "food",
+          "image": "img_9837",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-shashlyk-iz-teliatyny",
+          "name": "Шашлик із телятини",
+          "weight": "200 г",
+          "price": "285",
+          "type": "food",
+          "image": "img_6276",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-shashlyk-kuriachyi",
+          "type": "food",
+          "name": "Шашлик курячий",
+          "weight": "200 г",
+          "price": "250",
+          "menuSource": "Фото 9 · друковане меню",
+          "photos": [
+            {
+              "image": "tg-d881b880c42bbb",
+              "source": "IMG_1157.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "image": "tg-d881b880c42bbb",
+          "imgW": 810,
+          "imgH": 1440
+        },
+        {
+          "id": "grill-liulia-kebab-iz-svynyny",
+          "name": "Люля-кебаб із свинини",
+          "weight": "200 г",
+          "price": "230",
+          "type": "food",
+          "image": "img_9284",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-liulia-kebab-iz-teliatyny",
+          "name": "Люля-кебаб із телятини",
+          "weight": "200 г",
+          "price": "240",
+          "type": "food",
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-steik-iz-svyniachoho-oshyika",
+          "name": "Стейк із свинячого ошийка",
+          "weight": "200 г",
+          "price": "310",
+          "type": "food",
+          "image": "img_1587",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-rebertsia-svyniachi-na-vuhilli",
+          "name": "Реберця свинячі на вугіллі",
+          "weight": "300 г",
+          "price": "290",
+          "type": "food",
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-lavash-z-syrom-suluhuni",
+          "name": "Лаваш з сиром сулугуні",
+          "weight": "150 г",
+          "price": "110",
+          "type": "food",
+          "image": "img_3991",
+          "imgW": 960,
+          "imgH": 720,
+          "aliases": [
+            "Лаваш з сиром Сулугуні"
+          ],
+          "menuSource": "Фото 9 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "grill-patelnia-zi-svynynoiu-ta-lysychkamy",
+          "name": "Пательня зі свининою та лисичками",
+          "weight": "350 г",
+          "price": "280",
+          "type": "food",
+          "image": "img_7356",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-serdechka-kuriachi",
+          "name": "Сердечка курячі",
+          "weight": "200 г",
+          "price": "270",
+          "type": "food",
+          "image": "tg-1a929adc61b86f",
+          "imgW": 810,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-1a929adc61b86f",
+              "source": "IMG_1156.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "menuSource": "Фото 9 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fish",
+      "name": "Страви із риби",
+      "note": "Мангал меню",
+      "type": "food",
+      "items": [
+        {
+          "id": "grill-file-dorado-z-ovochamy",
+          "name": "Філе дорадо з овочами",
+          "weight": "300 г",
+          "price": "330",
+          "type": "food",
+          "menuSource": "Фото 9 · друковане меню"
+        },
+        {
+          "id": "grill-file-lososia-z-sousom-dor-bliu",
+          "name": "Філе лосося з соусом дор блю",
+          "weight": "150 г",
+          "price": "450",
+          "type": "food",
+          "image": "img_0190",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 9 · друковане меню"
+        }
+      ]
+    },
+    {
+      "id": "hot-snacks",
+      "name": "Гарячі закуски",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "hot-snacks-korolivski-krevetky-na-hryli",
+          "name": "Королівські креветки на грилі з устричним соусом",
+          "weight": "140 г",
+          "price": "310",
+          "type": "food",
+          "image": "img_1203",
+          "imgW": 960,
+          "imgH": 720,
+          "aliases": [
+            "Королівські креветки на грилі"
+          ],
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-moiva-smazhena",
+          "name": "Мойва смажена",
+          "weight": "170/50 г",
+          "price": "230",
+          "type": "food",
+          "image": "tg-984d5e53b0c4d9",
+          "imgW": 958,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-984d5e53b0c4d9",
+              "source": "IMG_1343.JPG",
+              "width": 958,
+              "height": 1440
+            },
+            {
+              "image": "tg-ed0508dd0a5746",
+              "source": "IMG_1344.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-midii-v-mushliakh-u-vershkovomu-sousi",
+          "name": "Мідії в соусі дор блю",
+          "weight": "250/50 г",
+          "price": "210",
+          "type": "food",
+          "image": "img_7362",
+          "imgW": 960,
+          "imgH": 720,
+          "aliases": [
+            "Мідії в мушлях у вершковому соусі"
+          ],
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-midii-v-soievo-chasnykovomu-sousi",
+          "name": "Мідії в соєво-часниковому соусі",
+          "weight": "130 г",
+          "price": "180",
+          "type": "food",
+          "image": "img_0192",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-kryla-koka-kola",
+          "type": "food",
+          "name": "Крила в соусі з кока-коли",
+          "weight": "250 г",
+          "price": "210",
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-kuriachi-kryltsia-baffalo",
+          "name": "Курячі крильця «Баффало»",
+          "weight": "250 г",
+          "price": "210",
+          "type": "food",
+          "image": "img_9245",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-kuriachi-kryltsia-v-soievo-medovii-hlazuri",
+          "name": "Курячі крильця в соєво-медовій глазурі з гірчичним соусом",
+          "weight": "250/50 г",
+          "price": "210",
+          "type": "food",
+          "aliases": [
+            "Курячі крильця в соєво-медовій глазурі"
+          ],
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-syrni-palychky",
+          "name": "Сирні палички смажені в сухарях з часниковим соусом",
+          "weight": "150/50 г",
+          "price": "175",
+          "type": "food",
+          "image": "tg-f84b6a5efcda15",
+          "imgW": 1080,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-f84b6a5efcda15",
+              "source": "IMG_0431.JPG",
+              "width": 1080,
+              "height": 1440
+            }
+          ],
+          "aliases": [
+            "Сирні палички"
+          ],
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-shampiniony-fri",
+          "name": "Шампіньйони фрі",
+          "weight": "150/50 г",
+          "price": "170",
+          "type": "food",
+          "image": "tg-cf3a5daea0c429",
+          "imgW": 1080,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-cf3a5daea0c429",
+              "source": "IMG_3391.JPG",
+              "width": 1080,
+              "height": 1440
+            }
+          ],
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-vukha-svyniachi",
+          "name": "Вуха свинячі в соєво-часниковому соусі",
+          "weight": "150 г",
+          "price": "170",
+          "type": "food",
+          "image": "tg-c1d7484a04c4a2",
+          "imgW": 960,
+          "imgH": 1280,
+          "aliases": [
+            "Вуха свинячі"
+          ],
+          "menuSource": "Фото 8 · друковане меню",
+          "photos": [
+            {
+              "image": "tg-c1d7484a04c4a2",
+              "source": "IMG_3394.JPG",
+              "width": 960,
+              "height": 1280
+            }
+          ],
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-pyvna-doshka",
+          "name": "Пивна дошка",
+          "weight": "600/50/50 г",
+          "price": "560",
+          "type": "food",
+          "image": "img_7339",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 8 · друковане меню",
+          "description": "Сирні палички, печериці фрі, цибулеві кільця, вуха свинячі, сир сулугуні, грінки часникові, соус тар-тар, соус часниковий.",
+          "ingredients": "Сирні палички, печериці фрі, цибулеві кільця, вуха свинячі, сир сулугуні, грінки часникові, соус тар-тар, соус часниковий.",
+          "ingredientsSource": "Фото 8 · друковане меню",
+          "tags": [
+            "for-company",
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-syrnyi-chan-drakona",
+          "name": "Сирний чан Дракона",
+          "weight": "550/180 г",
+          "price": "560",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню",
+          "description": "Картопля діпи, цибулеві кільця, грінки часникові, курячі стріпси, соус сирний.",
+          "ingredients": "Картопля діпи, цибулеві кільця, грінки часникові, курячі стріпси, соус сирний.",
+          "ingredientsSource": "Фото 8 · друковане меню",
+          "tags": [
+            "for-company",
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-lavash-liulia-svynyna",
+          "type": "food",
+          "name": "Лаваш люля-кебаб зі свинини",
+          "weight": "340 г",
+          "price": "180",
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-lavash-liulia-teliatyna",
+          "type": "food",
+          "name": "Лаваш люля-кебаб із телятини",
+          "weight": "340 г",
+          "price": "190",
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "hot-snacks-lavash-rvana-svynyna",
+          "type": "food",
+          "name": "Лаваш зі рваною свининою",
+          "weight": "340 г",
+          "price": "220",
+          "menuSource": "Фото 8 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cold",
+      "name": "Холодні закуски",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "cold-tartar-z-ialovychyny",
+          "name": "Тартар з яловичини",
+          "weight": "100/60/40 г",
+          "price": "250",
+          "type": "food",
+          "image": "img_0185",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "cold-tartar-z-lososia",
+          "name": "Тартар з лосося",
+          "weight": "160/100 г",
+          "price": "290",
+          "type": "food",
+          "image": "img_0178",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "cold-asorti-vialenoho-miasa",
+          "name": "Асорті в’яленого м’яса",
+          "weight": "150 г",
+          "price": "285",
+          "type": "food",
+          "image": "tg-73f35cce47694f",
+          "imgW": 810,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-73f35cce47694f",
+              "source": "IMG_1164.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "aliases": [
+            "Асорті в'яленого м'яса"
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Хамон, коппа, курка.",
+          "ingredients": "Хамон, коппа, курка.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "cold-asorti-snekiv",
+          "type": "food",
+          "name": "Асорті снеків до пива",
+          "weight": "150 г",
+          "price": "260",
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Кабаноси, курка мед-гірчиця, курка пірі-пірі.",
+          "ingredients": "Кабаноси, курка мед-гірчиця, курка пірі-пірі.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "image": "img_3908",
+          "imgW": 960,
+          "imgH": 720,
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "cold-asorti-blahorodnykh-syriv",
+          "name": "Асорті благородних сирів з горіхами та медом",
+          "weight": "150/30 г",
+          "price": "275",
+          "type": "food",
+          "image": "tg-0800ea95e4b9da",
+          "imgW": 810,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-0800ea95e4b9da",
+              "source": "IMG_1168.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "aliases": [
+            "Асорті благородних сирів"
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Дор блю, камамбер, грана падано, горіхи та мед.",
+          "ingredients": "Дор блю, камамбер, грана падано, горіхи та мед.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "cold-file-slabosolenoho-lososia",
+          "name": "Філе слабосоленого лосося з тостами та вершковим маслом",
+          "weight": "70/30/40 г",
+          "price": "260",
+          "type": "food",
+          "image": "tg-001eba87ea7203",
+          "imgW": 807,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-001eba87ea7203",
+              "source": "IMG_8960.JPG",
+              "width": 807,
+              "height": 1440
+            }
+          ],
+          "aliases": [
+            "Філе слабосоленого лосося"
+          ],
+          "menuSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "cold-oseledets-iz-kartopleiu",
+          "name": "Оселедець зі смаженою картоплею та маринованою цибулею",
+          "weight": "100/100/30 г",
+          "price": "190",
+          "type": "food",
+          "image": "img_5537",
+          "imgW": 960,
+          "imgH": 720,
+          "aliases": [
+            "Оселедець із картоплею"
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "cold-zakuska-skarb-natsii",
+          "name": "Закуска «Скарб нації»",
+          "weight": "500/50/50 г",
+          "price": "410",
+          "type": "food",
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Маринована підчеревина, домашня ковбаса, квашена капуста, мариновані огірки та помідори, хрін та грінки.",
+          "ingredients": "Маринована підчеревина, домашня ковбаса, квашена капуста, мариновані огірки та помідори, хрін та грінки.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "cold-ovocheva-doshka",
+          "name": "Овочева дошка",
+          "weight": "380 г",
+          "price": "260",
+          "type": "food",
+          "image": "img_3911",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Огірок, томат, редис, перець, зелень.",
+          "ingredients": "Огірок, томат, редис, перець, зелень.",
+          "ingredientsSource": "Фото 7 · друковане меню"
+        }
+      ]
+    },
+    {
+      "id": "boards",
+      "name": "Дошка на компанію",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "boards-doshka-velyka",
+          "name": "Дошка Велика",
+          "weight": "2200 г",
+          "price": "1960",
+          "type": "food",
+          "image": "tg-d71c54930f56a5",
+          "imgW": 720,
+          "imgH": 1280,
+          "photos": [
+            {
+              "image": "tg-d71c54930f56a5",
+              "source": "E2F237A8-9E2B-4913-BD51-E4E4F872AA37.JPG",
+              "width": 720,
+              "height": 1280
+            }
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Шашлик свинина, люля-кебаб свинина, реберця, картопля з підчеревиною, лаваш з сиром сулугуні, соуси.",
+          "ingredients": "Шашлик свинина, люля-кебаб свинина, реберця, картопля з підчеревиною, лаваш з сиром сулугуні, соуси.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "tags": [
+            "for-company"
+          ]
+        },
+        {
+          "id": "boards-doshka-mala",
+          "name": "Дошка Мала",
+          "weight": "1200 г",
+          "price": "1050",
+          "type": "food",
+          "image": "img_1662",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Крильця «Баффало», крильця в соєво-медовій глазурі, ковбаски курячі, ковбаски нюрнберзькі, часникові грінки, соуси.",
+          "ingredients": "Крильця «Баффало», крильця в соєво-медовій глазурі, ковбаски курячі, ковбаски нюрнберзькі, часникові грінки, соуси.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "tags": [
+            "for-company"
+          ]
+        },
+        {
+          "id": "boards-morski-skarby",
+          "name": "Морські скарби",
+          "weight": "500 г",
+          "price": "690",
+          "type": "food",
+          "image": "img_4745",
+          "imgW": 720,
+          "imgH": 540,
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Соломка лосося, стружка кальмара, кільця восьминога, креветки, мідії, грінки.",
+          "ingredients": "Соломка лосося, стружка кальмара, кільця восьминога, креветки, мідії, грінки.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "tags": [
+            "for-company",
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "boards-doshka-krevetok",
+          "name": "Дошка Креветок",
+          "weight": "700/150 г",
+          "price": "1700",
+          "type": "food",
+          "aliases": [
+            "Дошка креветок"
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "tags": [
+            "for-company"
+          ]
+        },
+        {
+          "id": "boards-asorti-shashlykiv",
+          "type": "food",
+          "name": "Асорті шашликів",
+          "weight": "900/600/100 г",
+          "price": "1450",
+          "menuSource": "Фото 7 · друковане меню",
+          "tags": [
+            "for-company"
+          ]
+        },
+        {
+          "id": "boards-asorti-krylets",
+          "type": "food",
+          "name": "Асорті крилець",
+          "weight": "750/150 г",
+          "price": "720",
+          "menuSource": "Фото 7 · друковане меню",
+          "tags": [
+            "for-company",
+            "beer-snack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salads",
+      "name": "Салати",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "salads-teplyi-salat-z-moreproduktamy",
+          "name": "Теплий салат з морепродуктами",
+          "weight": "230 г",
+          "price": "320",
+          "type": "food",
+          "image": "tg-ecf8ef6cac0a2a",
+          "imgW": 810,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-ecf8ef6cac0a2a",
+              "source": "IMG_1165.PNG",
+              "width": 810,
+              "height": 1440
+            },
+            {
+              "image": "tg-20e855bc87f15f",
+              "source": "IMG_1163.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Мікс салату, лосось, восьминіг, мідії, чері, авокадо, винно-соєвий соус.",
+          "ingredients": "Мікс салату, лосось, восьминіг, мідії, чері, авокадо, винно-соєвий соус.",
+          "ingredientsSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "salads-tsezar-z-lososem",
+          "type": "food",
+          "name": "Цезар з лососем",
+          "weight": "250 г",
+          "price": "290",
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Мікс салату, лосось слабосолений, перепелині яйця, чері, пармезан.",
+          "ingredients": "Мікс салату, лосось слабосолений, перепелині яйця, чері, пармезан.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "photos": [
+            {
+              "image": "tg-2322242e5d2177",
+              "source": "IMG_1159.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "image": "tg-2322242e5d2177",
+          "imgW": 810,
+          "imgH": 1440
+        },
+        {
+          "id": "salads-tsezar-z-krevetkoiu",
+          "name": "Цезар з креветкою",
+          "weight": "200 г",
+          "price": "290",
+          "type": "food",
+          "image": "img_2471",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Мікс салату, королівські креветки, перепелині яйця, чері, пармезан.",
+          "ingredients": "Мікс салату, королівські креветки, перепелині яйця, чері, пармезан.",
+          "ingredientsSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "salads-tsezar-z-kurkoiu-ta-bekonom",
+          "name": "Цезар з куркою та беконом",
+          "weight": "200 г",
+          "price": "285",
+          "type": "food",
+          "image": "tg-b47638c326ede8",
+          "imgW": 810,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-b47638c326ede8",
+              "source": "IMG_1158.PNG",
+              "width": 810,
+              "height": 1440
+            },
+            {
+              "image": "tg-70bf557f072250",
+              "source": "IMG_1166.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Бекон, куряче філе, перепелині яйця, чері, пармезан.",
+          "ingredients": "Бекон, куряче філе, перепелині яйця, чері, пармезан.",
+          "ingredientsSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "salads-teplyi-salat-z-teliatynoiu",
+          "name": "Теплий салат з телятиною в азіатському стилі",
+          "weight": "220 г",
+          "price": "280",
+          "type": "food",
+          "image": "tg-877df84af00877",
+          "imgW": 810,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-877df84af00877",
+              "source": "IMG_1160.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "aliases": [
+            "Теплий салат з телятиною"
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Мікс салату, телятина, огірок, чері, соус теріякі, кунжут.",
+          "ingredients": "Мікс салату, телятина, огірок, чері, соус теріякі, кунжут.",
+          "ingredientsSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "salads-miks-salat-z-lososem-ta-parmezanom",
+          "name": "Мікс-салат з лососем та пармезаном",
+          "weight": "200 г",
+          "price": "290",
+          "type": "food",
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Мікс салату, слабосолений лосось, пармезан, чері.",
+          "ingredients": "Мікс салату, слабосолений лосось, пармезан, чері.",
+          "ingredientsSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "salads-kobb-salat",
+          "name": "Кобб салат",
+          "weight": "220 г",
+          "price": "290",
+          "type": "food",
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Мікс салату, куряче філе, бекон, чері, яйця перепелині, дор блю, авокадо.",
+          "ingredients": "Мікс салату, куряче філе, бекон, чері, яйця перепелині, дор блю, авокадо.",
+          "ingredientsSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "salads-hretskyi",
+          "name": "Грецький",
+          "weight": "230 г",
+          "price": "260",
+          "type": "food",
+          "image": "tg-13ec965e57c054",
+          "imgW": 810,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-13ec965e57c054",
+              "source": "IMG_1162.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Мікс салату, огірок, перець, томат, фета, цибуля.",
+          "ingredients": "Мікс салату, огірок, перець, томат, фета, цибуля.",
+          "ingredientsSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "salads-proshutto-hrusha",
+          "type": "food",
+          "name": "Салат з прошутто і грушею",
+          "weight": "230 г",
+          "price": "270",
+          "menuSource": "Фото 7 · друковане меню",
+          "description": "Мікс салату, прошутто, груша, сир дор блю, чері.",
+          "ingredients": "Мікс салату, прошутто, груша, сир дор блю, чері.",
+          "ingredientsSource": "Фото 7 · друковане меню",
+          "photos": [
+            {
+              "image": "tg-882660f0ee5095",
+              "source": "IMG_1167.PNG",
+              "width": 810,
+              "height": 1440
+            }
+          ],
+          "image": "tg-882660f0ee5095",
+          "imgW": 810,
+          "imgH": 1440
+        }
+      ]
+    },
+    {
+      "id": "soups",
+      "name": "Перші страви",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "soups-borshch",
+          "name": "Борщ",
+          "weight": "300 г",
+          "price": "135",
+          "type": "food",
+          "image": "img_0003",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "soups-sup-lapsha-z-frykadelkamy",
+          "name": "Суп-лапша з фрикадельками",
+          "weight": "300 г",
+          "price": "110",
+          "type": "food",
+          "image": "img_0658",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "soups-solianka",
+          "name": "Солянка",
+          "weight": "300 г",
+          "price": "140",
+          "type": "food",
+          "image": "img_0183",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню"
+        }
+      ]
+    },
+    {
+      "id": "sides",
+      "name": "Гарніри",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "sides-kartoplia-zapechena-z-pidcherevynoiu",
+          "name": "Картопля запечена з підчеревиною",
+          "weight": "200 г",
+          "price": "90",
+          "type": "food",
+          "image": "img_4087",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "sides-kartoplia-fri",
+          "name": "Картопля фрі",
+          "weight": "150 г",
+          "price": "105",
+          "type": "food",
+          "image": "img_7774",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "sides-kartoplia-po-seliansky",
+          "name": "Картопля по-селянськи",
+          "weight": "150 г",
+          "price": "105",
+          "type": "food",
+          "image": null,
+          "menuSource": "Фото 7 · друковане меню",
+          "tags": [
+            "beer-snack"
+          ]
+        },
+        {
+          "id": "sides-ovochi-hryl",
+          "name": "Овочі гриль",
+          "weight": "250 г",
+          "price": "120",
+          "type": "food",
+          "image": "img_3907",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "sides-kvasolia-struchkova-zapechena-z-syrom",
+          "name": "Квасоля стручкова запечена з сиром",
+          "weight": "200 г",
+          "price": "100",
+          "type": "food",
+          "image": null,
+          "menuSource": "Фото 7 · друковане меню"
+        },
+        {
+          "id": "sides-shampiniony-smazheni-z-chasnykovym-sousom",
+          "name": "Шампіньйони смажені з часниковим соусом",
+          "weight": "180 г",
+          "price": "100",
+          "type": "food",
+          "image": "tg-cab724acbc33ef",
+          "imgW": 662,
+          "imgH": 1440,
+          "photos": [
+            {
+              "image": "tg-cab724acbc33ef",
+              "source": "IMG_1170.PNG",
+              "width": 662,
+              "height": 1440
+            }
+          ],
+          "menuSource": "Фото 7 · друковане меню"
+        }
+      ]
+    },
+    {
+      "id": "sauces",
+      "name": "Соуси",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "sauces-shashlychnyi",
+          "name": "Шашличний",
+          "weight": "50 г",
+          "price": "20",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "sauces-chasnykovyi",
+          "name": "Часниковий",
+          "weight": "50 г",
+          "price": "20",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "sauces-tar-tar",
+          "name": "Тар-тар",
+          "weight": "50 г",
+          "price": "20",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "sauces-narsharab",
+          "name": "Наршараб",
+          "weight": "50 г",
+          "price": "30",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "sauces-ketchup",
+          "name": "Кетчуп",
+          "weight": "50 г",
+          "price": "15",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "sauces-syrnyi",
+          "name": "Сирний",
+          "weight": "50 г",
+          "price": "30",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "sauces-kyslo-solodkyi",
+          "name": "Кисло-солодкий",
+          "weight": "50 г",
+          "price": "30",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "sauces-manho-chyli",
+          "name": "Манго-чилі",
+          "weight": "50 г",
+          "price": "30",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        }
+      ]
+    },
+    {
+      "id": "desserts",
+      "name": "Десерти",
+      "note": "",
+      "type": "food",
+      "items": [
+        {
+          "id": "desserts-iabluchnyi-tart",
+          "name": "Яблучний тарт",
+          "weight": "250 г",
+          "price": "140",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "desserts-krem-briule",
+          "name": "Крем-брюле",
+          "weight": "150 г",
+          "price": "120",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "desserts-morozyvo-z-topinhom",
+          "name": "Морозиво з топінгом",
+          "weight": "100/30 г",
+          "price": "90",
+          "type": "food",
+          "menuSource": "Фото 8 · друковане меню"
+        },
+        {
+          "id": "desserts-napoleon",
+          "name": "Наполеон",
+          "weight": "150 г",
+          "price": "120",
+          "type": "food",
+          "image": "img_7379",
+          "imgW": 960,
+          "imgH": 720,
+          "menuSource": "Фото 8 · друковане меню"
+        }
+      ]
+    },
+    {
       "id": "beer",
       "name": "Пиво кегове",
       "note": "",
@@ -2098,1219 +3311,6 @@
           "tags": [
             "cocktail"
           ]
-        }
-      ]
-    },
-    {
-      "id": "cold",
-      "name": "Холодні закуски",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "cold-tartar-z-ialovychyny",
-          "name": "Тартар з яловичини",
-          "weight": "100/60/40 г",
-          "price": "250",
-          "type": "food",
-          "image": "img_0185",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "cold-tartar-z-lososia",
-          "name": "Тартар з лосося",
-          "weight": "160/100 г",
-          "price": "290",
-          "type": "food",
-          "image": "img_0178",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "cold-asorti-vialenoho-miasa",
-          "name": "Асорті в’яленого м’яса",
-          "weight": "150 г",
-          "price": "285",
-          "type": "food",
-          "image": "tg-73f35cce47694f",
-          "imgW": 810,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-73f35cce47694f",
-              "source": "IMG_1164.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "aliases": [
-            "Асорті в'яленого м'яса"
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Хамон, коппа, курка.",
-          "ingredients": "Хамон, коппа, курка.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "cold-asorti-snekiv",
-          "type": "food",
-          "name": "Асорті снеків до пива",
-          "weight": "150 г",
-          "price": "260",
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Кабаноси, курка мед-гірчиця, курка пірі-пірі.",
-          "ingredients": "Кабаноси, курка мед-гірчиця, курка пірі-пірі.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "image": "img_3908",
-          "imgW": 960,
-          "imgH": 720,
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "cold-asorti-blahorodnykh-syriv",
-          "name": "Асорті благородних сирів з горіхами та медом",
-          "weight": "150/30 г",
-          "price": "275",
-          "type": "food",
-          "image": "tg-0800ea95e4b9da",
-          "imgW": 810,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-0800ea95e4b9da",
-              "source": "IMG_1168.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "aliases": [
-            "Асорті благородних сирів"
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Дор блю, камамбер, грана падано, горіхи та мед.",
-          "ingredients": "Дор блю, камамбер, грана падано, горіхи та мед.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "cold-file-slabosolenoho-lososia",
-          "name": "Філе слабосоленого лосося з тостами та вершковим маслом",
-          "weight": "70/30/40 г",
-          "price": "260",
-          "type": "food",
-          "image": "tg-001eba87ea7203",
-          "imgW": 807,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-001eba87ea7203",
-              "source": "IMG_8960.JPG",
-              "width": 807,
-              "height": 1440
-            }
-          ],
-          "aliases": [
-            "Філе слабосоленого лосося"
-          ],
-          "menuSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "cold-oseledets-iz-kartopleiu",
-          "name": "Оселедець зі смаженою картоплею та маринованою цибулею",
-          "weight": "100/100/30 г",
-          "price": "190",
-          "type": "food",
-          "image": "img_5537",
-          "imgW": 960,
-          "imgH": 720,
-          "aliases": [
-            "Оселедець із картоплею"
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "cold-zakuska-skarb-natsii",
-          "name": "Закуска «Скарб нації»",
-          "weight": "500/50/50 г",
-          "price": "410",
-          "type": "food",
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Маринована підчеревина, домашня ковбаса, квашена капуста, мариновані огірки та помідори, хрін та грінки.",
-          "ingredients": "Маринована підчеревина, домашня ковбаса, квашена капуста, мариновані огірки та помідори, хрін та грінки.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "cold-ovocheva-doshka",
-          "name": "Овочева дошка",
-          "weight": "380 г",
-          "price": "260",
-          "type": "food",
-          "image": "img_3911",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Огірок, томат, редис, перець, зелень.",
-          "ingredients": "Огірок, томат, редис, перець, зелень.",
-          "ingredientsSource": "Фото 7 · друковане меню"
-        }
-      ]
-    },
-    {
-      "id": "salads",
-      "name": "Салати",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "salads-teplyi-salat-z-moreproduktamy",
-          "name": "Теплий салат з морепродуктами",
-          "weight": "230 г",
-          "price": "320",
-          "type": "food",
-          "image": "tg-ecf8ef6cac0a2a",
-          "imgW": 810,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-ecf8ef6cac0a2a",
-              "source": "IMG_1165.PNG",
-              "width": 810,
-              "height": 1440
-            },
-            {
-              "image": "tg-20e855bc87f15f",
-              "source": "IMG_1163.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Мікс салату, лосось, восьминіг, мідії, чері, авокадо, винно-соєвий соус.",
-          "ingredients": "Мікс салату, лосось, восьминіг, мідії, чері, авокадо, винно-соєвий соус.",
-          "ingredientsSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "salads-tsezar-z-lososem",
-          "type": "food",
-          "name": "Цезар з лососем",
-          "weight": "250 г",
-          "price": "290",
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Мікс салату, лосось слабосолений, перепелині яйця, чері, пармезан.",
-          "ingredients": "Мікс салату, лосось слабосолений, перепелині яйця, чері, пармезан.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "photos": [
-            {
-              "image": "tg-2322242e5d2177",
-              "source": "IMG_1159.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "image": "tg-2322242e5d2177",
-          "imgW": 810,
-          "imgH": 1440
-        },
-        {
-          "id": "salads-tsezar-z-krevetkoiu",
-          "name": "Цезар з креветкою",
-          "weight": "200 г",
-          "price": "290",
-          "type": "food",
-          "image": "img_2471",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Мікс салату, королівські креветки, перепелині яйця, чері, пармезан.",
-          "ingredients": "Мікс салату, королівські креветки, перепелині яйця, чері, пармезан.",
-          "ingredientsSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "salads-tsezar-z-kurkoiu-ta-bekonom",
-          "name": "Цезар з куркою та беконом",
-          "weight": "200 г",
-          "price": "285",
-          "type": "food",
-          "image": "tg-b47638c326ede8",
-          "imgW": 810,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-b47638c326ede8",
-              "source": "IMG_1158.PNG",
-              "width": 810,
-              "height": 1440
-            },
-            {
-              "image": "tg-70bf557f072250",
-              "source": "IMG_1166.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Бекон, куряче філе, перепелині яйця, чері, пармезан.",
-          "ingredients": "Бекон, куряче філе, перепелині яйця, чері, пармезан.",
-          "ingredientsSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "salads-teplyi-salat-z-teliatynoiu",
-          "name": "Теплий салат з телятиною в азіатському стилі",
-          "weight": "220 г",
-          "price": "280",
-          "type": "food",
-          "image": "tg-877df84af00877",
-          "imgW": 810,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-877df84af00877",
-              "source": "IMG_1160.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "aliases": [
-            "Теплий салат з телятиною"
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Мікс салату, телятина, огірок, чері, соус теріякі, кунжут.",
-          "ingredients": "Мікс салату, телятина, огірок, чері, соус теріякі, кунжут.",
-          "ingredientsSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "salads-miks-salat-z-lososem-ta-parmezanom",
-          "name": "Мікс-салат з лососем та пармезаном",
-          "weight": "200 г",
-          "price": "290",
-          "type": "food",
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Мікс салату, слабосолений лосось, пармезан, чері.",
-          "ingredients": "Мікс салату, слабосолений лосось, пармезан, чері.",
-          "ingredientsSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "salads-kobb-salat",
-          "name": "Кобб салат",
-          "weight": "220 г",
-          "price": "290",
-          "type": "food",
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Мікс салату, куряче філе, бекон, чері, яйця перепелині, дор блю, авокадо.",
-          "ingredients": "Мікс салату, куряче філе, бекон, чері, яйця перепелині, дор блю, авокадо.",
-          "ingredientsSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "salads-hretskyi",
-          "name": "Грецький",
-          "weight": "230 г",
-          "price": "260",
-          "type": "food",
-          "image": "tg-13ec965e57c054",
-          "imgW": 810,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-13ec965e57c054",
-              "source": "IMG_1162.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Мікс салату, огірок, перець, томат, фета, цибуля.",
-          "ingredients": "Мікс салату, огірок, перець, томат, фета, цибуля.",
-          "ingredientsSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "salads-proshutto-hrusha",
-          "type": "food",
-          "name": "Салат з прошутто і грушею",
-          "weight": "230 г",
-          "price": "270",
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Мікс салату, прошутто, груша, сир дор блю, чері.",
-          "ingredients": "Мікс салату, прошутто, груша, сир дор блю, чері.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "photos": [
-            {
-              "image": "tg-882660f0ee5095",
-              "source": "IMG_1167.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "image": "tg-882660f0ee5095",
-          "imgW": 810,
-          "imgH": 1440
-        }
-      ]
-    },
-    {
-      "id": "sides",
-      "name": "Гарніри",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "sides-kartoplia-zapechena-z-pidcherevynoiu",
-          "name": "Картопля запечена з підчеревиною",
-          "weight": "200 г",
-          "price": "90",
-          "type": "food",
-          "image": "img_4087",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "sides-kartoplia-fri",
-          "name": "Картопля фрі",
-          "weight": "150 г",
-          "price": "105",
-          "type": "food",
-          "image": "img_7774",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "sides-kartoplia-po-seliansky",
-          "name": "Картопля по-селянськи",
-          "weight": "150 г",
-          "price": "105",
-          "type": "food",
-          "image": null,
-          "menuSource": "Фото 7 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "sides-ovochi-hryl",
-          "name": "Овочі гриль",
-          "weight": "250 г",
-          "price": "120",
-          "type": "food",
-          "image": "img_3907",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "sides-kvasolia-struchkova-zapechena-z-syrom",
-          "name": "Квасоля стручкова запечена з сиром",
-          "weight": "200 г",
-          "price": "100",
-          "type": "food",
-          "image": null,
-          "menuSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "sides-shampiniony-smazheni-z-chasnykovym-sousom",
-          "name": "Шампіньйони смажені з часниковим соусом",
-          "weight": "180 г",
-          "price": "100",
-          "type": "food",
-          "image": "tg-cab724acbc33ef",
-          "imgW": 662,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-cab724acbc33ef",
-              "source": "IMG_1170.PNG",
-              "width": 662,
-              "height": 1440
-            }
-          ],
-          "menuSource": "Фото 7 · друковане меню"
-        }
-      ]
-    },
-    {
-      "id": "boards",
-      "name": "Дошка на компанію",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "boards-doshka-velyka",
-          "name": "Дошка Велика",
-          "weight": "2200 г",
-          "price": "1960",
-          "type": "food",
-          "image": "tg-d71c54930f56a5",
-          "imgW": 720,
-          "imgH": 1280,
-          "photos": [
-            {
-              "image": "tg-d71c54930f56a5",
-              "source": "E2F237A8-9E2B-4913-BD51-E4E4F872AA37.JPG",
-              "width": 720,
-              "height": 1280
-            }
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Шашлик свинина, люля-кебаб свинина, реберця, картопля з підчеревиною, лаваш з сиром сулугуні, соуси.",
-          "ingredients": "Шашлик свинина, люля-кебаб свинина, реберця, картопля з підчеревиною, лаваш з сиром сулугуні, соуси.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "tags": [
-            "for-company"
-          ]
-        },
-        {
-          "id": "boards-doshka-mala",
-          "name": "Дошка Мала",
-          "weight": "1200 г",
-          "price": "1050",
-          "type": "food",
-          "image": "img_1662",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Крильця «Баффало», крильця в соєво-медовій глазурі, ковбаски курячі, ковбаски нюрнберзькі, часникові грінки, соуси.",
-          "ingredients": "Крильця «Баффало», крильця в соєво-медовій глазурі, ковбаски курячі, ковбаски нюрнберзькі, часникові грінки, соуси.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "tags": [
-            "for-company"
-          ]
-        },
-        {
-          "id": "boards-morski-skarby",
-          "name": "Морські скарби",
-          "weight": "500 г",
-          "price": "690",
-          "type": "food",
-          "image": "img_4745",
-          "imgW": 720,
-          "imgH": 540,
-          "menuSource": "Фото 7 · друковане меню",
-          "description": "Соломка лосося, стружка кальмара, кільця восьминога, креветки, мідії, грінки.",
-          "ingredients": "Соломка лосося, стружка кальмара, кільця восьминога, креветки, мідії, грінки.",
-          "ingredientsSource": "Фото 7 · друковане меню",
-          "tags": [
-            "for-company",
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "boards-doshka-krevetok",
-          "name": "Дошка Креветок",
-          "weight": "700/150 г",
-          "price": "1700",
-          "type": "food",
-          "aliases": [
-            "Дошка креветок"
-          ],
-          "menuSource": "Фото 7 · друковане меню",
-          "tags": [
-            "for-company"
-          ]
-        },
-        {
-          "id": "boards-asorti-shashlykiv",
-          "type": "food",
-          "name": "Асорті шашликів",
-          "weight": "900/600/100 г",
-          "price": "1450",
-          "menuSource": "Фото 7 · друковане меню",
-          "tags": [
-            "for-company"
-          ]
-        },
-        {
-          "id": "boards-asorti-krylets",
-          "type": "food",
-          "name": "Асорті крилець",
-          "weight": "750/150 г",
-          "price": "720",
-          "menuSource": "Фото 7 · друковане меню",
-          "tags": [
-            "for-company",
-            "beer-snack"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "soups",
-      "name": "Перші страви",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "soups-borshch",
-          "name": "Борщ",
-          "weight": "300 г",
-          "price": "135",
-          "type": "food",
-          "image": "img_0003",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "soups-sup-lapsha-z-frykadelkamy",
-          "name": "Суп-лапша з фрикадельками",
-          "weight": "300 г",
-          "price": "110",
-          "type": "food",
-          "image": "img_0658",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню"
-        },
-        {
-          "id": "soups-solianka",
-          "name": "Солянка",
-          "weight": "300 г",
-          "price": "140",
-          "type": "food",
-          "image": "img_0183",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню"
-        }
-      ]
-    },
-    {
-      "id": "hot-snacks",
-      "name": "Гарячі закуски",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "hot-snacks-korolivski-krevetky-na-hryli",
-          "name": "Королівські креветки на грилі з устричним соусом",
-          "weight": "140 г",
-          "price": "310",
-          "type": "food",
-          "image": "img_1203",
-          "imgW": 960,
-          "imgH": 720,
-          "aliases": [
-            "Королівські креветки на грилі"
-          ],
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-moiva-smazhena",
-          "name": "Мойва смажена",
-          "weight": "170/50 г",
-          "price": "230",
-          "type": "food",
-          "image": "tg-984d5e53b0c4d9",
-          "imgW": 958,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-984d5e53b0c4d9",
-              "source": "IMG_1343.JPG",
-              "width": 958,
-              "height": 1440
-            },
-            {
-              "image": "tg-ed0508dd0a5746",
-              "source": "IMG_1344.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-midii-v-mushliakh-u-vershkovomu-sousi",
-          "name": "Мідії в соусі дор блю",
-          "weight": "250/50 г",
-          "price": "210",
-          "type": "food",
-          "image": "img_7362",
-          "imgW": 960,
-          "imgH": 720,
-          "aliases": [
-            "Мідії в мушлях у вершковому соусі"
-          ],
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-midii-v-soievo-chasnykovomu-sousi",
-          "name": "Мідії в соєво-часниковому соусі",
-          "weight": "130 г",
-          "price": "180",
-          "type": "food",
-          "image": "img_0192",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-kryla-koka-kola",
-          "type": "food",
-          "name": "Крила в соусі з кока-коли",
-          "weight": "250 г",
-          "price": "210",
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-kuriachi-kryltsia-baffalo",
-          "name": "Курячі крильця «Баффало»",
-          "weight": "250 г",
-          "price": "210",
-          "type": "food",
-          "image": "img_9245",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-kuriachi-kryltsia-v-soievo-medovii-hlazuri",
-          "name": "Курячі крильця в соєво-медовій глазурі з гірчичним соусом",
-          "weight": "250/50 г",
-          "price": "210",
-          "type": "food",
-          "aliases": [
-            "Курячі крильця в соєво-медовій глазурі"
-          ],
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-syrni-palychky",
-          "name": "Сирні палички смажені в сухарях з часниковим соусом",
-          "weight": "150/50 г",
-          "price": "175",
-          "type": "food",
-          "image": "tg-f84b6a5efcda15",
-          "imgW": 1080,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-f84b6a5efcda15",
-              "source": "IMG_0431.JPG",
-              "width": 1080,
-              "height": 1440
-            }
-          ],
-          "aliases": [
-            "Сирні палички"
-          ],
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-shampiniony-fri",
-          "name": "Шампіньйони фрі",
-          "weight": "150/50 г",
-          "price": "170",
-          "type": "food",
-          "image": "tg-cf3a5daea0c429",
-          "imgW": 1080,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-cf3a5daea0c429",
-              "source": "IMG_3391.JPG",
-              "width": 1080,
-              "height": 1440
-            }
-          ],
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-vukha-svyniachi",
-          "name": "Вуха свинячі в соєво-часниковому соусі",
-          "weight": "150 г",
-          "price": "170",
-          "type": "food",
-          "image": "tg-c1d7484a04c4a2",
-          "imgW": 960,
-          "imgH": 1280,
-          "aliases": [
-            "Вуха свинячі"
-          ],
-          "menuSource": "Фото 8 · друковане меню",
-          "photos": [
-            {
-              "image": "tg-c1d7484a04c4a2",
-              "source": "IMG_3394.JPG",
-              "width": 960,
-              "height": 1280
-            }
-          ],
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-pyvna-doshka",
-          "name": "Пивна дошка",
-          "weight": "600/50/50 г",
-          "price": "560",
-          "type": "food",
-          "image": "img_7339",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 8 · друковане меню",
-          "description": "Сирні палички, печериці фрі, цибулеві кільця, вуха свинячі, сир сулугуні, грінки часникові, соус тар-тар, соус часниковий.",
-          "ingredients": "Сирні палички, печериці фрі, цибулеві кільця, вуха свинячі, сир сулугуні, грінки часникові, соус тар-тар, соус часниковий.",
-          "ingredientsSource": "Фото 8 · друковане меню",
-          "tags": [
-            "for-company",
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-syrnyi-chan-drakona",
-          "name": "Сирний чан Дракона",
-          "weight": "550/180 г",
-          "price": "560",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню",
-          "description": "Картопля діпи, цибулеві кільця, грінки часникові, курячі стріпси, соус сирний.",
-          "ingredients": "Картопля діпи, цибулеві кільця, грінки часникові, курячі стріпси, соус сирний.",
-          "ingredientsSource": "Фото 8 · друковане меню",
-          "tags": [
-            "for-company",
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-lavash-liulia-svynyna",
-          "type": "food",
-          "name": "Лаваш люля-кебаб зі свинини",
-          "weight": "340 г",
-          "price": "180",
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-lavash-liulia-teliatyna",
-          "type": "food",
-          "name": "Лаваш люля-кебаб із телятини",
-          "weight": "340 г",
-          "price": "190",
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "hot-snacks-lavash-rvana-svynyna",
-          "type": "food",
-          "name": "Лаваш зі рваною свининою",
-          "weight": "340 г",
-          "price": "220",
-          "menuSource": "Фото 8 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "sauces",
-      "name": "Соуси",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "sauces-shashlychnyi",
-          "name": "Шашличний",
-          "weight": "50 г",
-          "price": "20",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "sauces-chasnykovyi",
-          "name": "Часниковий",
-          "weight": "50 г",
-          "price": "20",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "sauces-tar-tar",
-          "name": "Тар-тар",
-          "weight": "50 г",
-          "price": "20",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "sauces-narsharab",
-          "name": "Наршараб",
-          "weight": "50 г",
-          "price": "30",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "sauces-ketchup",
-          "name": "Кетчуп",
-          "weight": "50 г",
-          "price": "15",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "sauces-syrnyi",
-          "name": "Сирний",
-          "weight": "50 г",
-          "price": "30",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "sauces-kyslo-solodkyi",
-          "name": "Кисло-солодкий",
-          "weight": "50 г",
-          "price": "30",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "sauces-manho-chyli",
-          "name": "Манго-чилі",
-          "weight": "50 г",
-          "price": "30",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        }
-      ]
-    },
-    {
-      "id": "desserts",
-      "name": "Десерти",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "desserts-iabluchnyi-tart",
-          "name": "Яблучний тарт",
-          "weight": "250 г",
-          "price": "140",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "desserts-krem-briule",
-          "name": "Крем-брюле",
-          "weight": "150 г",
-          "price": "120",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "desserts-morozyvo-z-topinhom",
-          "name": "Морозиво з топінгом",
-          "weight": "100/30 г",
-          "price": "90",
-          "type": "food",
-          "menuSource": "Фото 8 · друковане меню"
-        },
-        {
-          "id": "desserts-napoleon",
-          "name": "Наполеон",
-          "weight": "150 г",
-          "price": "120",
-          "type": "food",
-          "image": "img_7379",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 8 · друковане меню"
-        }
-      ]
-    },
-    {
-      "id": "grill",
-      "name": "Блюда із м’яса",
-      "note": "Мангал меню",
-      "type": "food",
-      "items": [
-        {
-          "id": "grill-shashlyk-iz-svynyny",
-          "name": "Шашлик із свинини",
-          "weight": "200 г",
-          "price": "275",
-          "type": "food",
-          "image": "img_9837",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-shashlyk-iz-teliatyny",
-          "name": "Шашлик із телятини",
-          "weight": "200 г",
-          "price": "285",
-          "type": "food",
-          "image": "img_6276",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-shashlyk-kuriachyi",
-          "type": "food",
-          "name": "Шашлик курячий",
-          "weight": "200 г",
-          "price": "250",
-          "menuSource": "Фото 9 · друковане меню",
-          "photos": [
-            {
-              "image": "tg-d881b880c42bbb",
-              "source": "IMG_1157.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "image": "tg-d881b880c42bbb",
-          "imgW": 810,
-          "imgH": 1440
-        },
-        {
-          "id": "grill-liulia-kebab-iz-svynyny",
-          "name": "Люля-кебаб із свинини",
-          "weight": "200 г",
-          "price": "230",
-          "type": "food",
-          "image": "img_9284",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-liulia-kebab-iz-teliatyny",
-          "name": "Люля-кебаб із телятини",
-          "weight": "200 г",
-          "price": "240",
-          "type": "food",
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-steik-iz-svyniachoho-oshyika",
-          "name": "Стейк із свинячого ошийка",
-          "weight": "200 г",
-          "price": "310",
-          "type": "food",
-          "image": "img_1587",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-rebertsia-svyniachi-na-vuhilli",
-          "name": "Реберця свинячі на вугіллі",
-          "weight": "300 г",
-          "price": "290",
-          "type": "food",
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-lavash-z-syrom-suluhuni",
-          "name": "Лаваш з сиром сулугуні",
-          "weight": "150 г",
-          "price": "110",
-          "type": "food",
-          "image": "img_3991",
-          "imgW": 960,
-          "imgH": 720,
-          "aliases": [
-            "Лаваш з сиром Сулугуні"
-          ],
-          "menuSource": "Фото 9 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        },
-        {
-          "id": "grill-patelnia-zi-svynynoiu-ta-lysychkamy",
-          "name": "Пательня зі свининою та лисичками",
-          "weight": "350 г",
-          "price": "280",
-          "type": "food",
-          "image": "img_7356",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-serdechka-kuriachi",
-          "name": "Сердечка курячі",
-          "weight": "200 г",
-          "price": "270",
-          "type": "food",
-          "image": "tg-1a929adc61b86f",
-          "imgW": 810,
-          "imgH": 1440,
-          "photos": [
-            {
-              "image": "tg-1a929adc61b86f",
-              "source": "IMG_1156.PNG",
-              "width": 810,
-              "height": 1440
-            }
-          ],
-          "menuSource": "Фото 9 · друковане меню",
-          "tags": [
-            "beer-snack"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "fish",
-      "name": "Страви із риби",
-      "note": "Мангал меню",
-      "type": "food",
-      "items": [
-        {
-          "id": "grill-file-dorado-z-ovochamy",
-          "name": "Філе дорадо з овочами",
-          "weight": "300 г",
-          "price": "330",
-          "type": "food",
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-file-lososia-z-sousom-dor-bliu",
-          "name": "Філе лосося з соусом дор блю",
-          "weight": "150 г",
-          "price": "450",
-          "type": "food",
-          "image": "img_0190",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        }
-      ]
-    },
-    {
-      "id": "gorynych-dishes",
-      "name": "Страви від Горинича",
-      "note": "",
-      "type": "food",
-      "items": [
-        {
-          "id": "grill-kare-iahniaty",
-          "name": "Каре ягняти",
-          "weight": "300 г",
-          "price": "360",
-          "type": "food",
-          "image": "img_0193",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-burher-horynych",
-          "name": "Бургер «Горинич»",
-          "weight": "420/100/50 г",
-          "price": "360",
-          "type": "food",
-          "image": "img_3568",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-burher-z-rvanoiu-svynynoiu",
-          "name": "Бургер з рваною свининою",
-          "weight": "300/100/50 г",
-          "price": "300",
-          "type": "food",
-          "image": "img_9734",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-burher-syrnyi",
-          "name": "Бургер сирний",
-          "weight": "300/100/50 г",
-          "price": "300",
-          "type": "food",
-          "image": "img_9886",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-burher-z-syrom-v-panirovtsi",
-          "name": "Бургер з сиром в паніровці",
-          "weight": "300/100/50 г",
-          "price": "300",
-          "type": "food",
-          "image": "img_0195",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-burher-kuriachyi",
-          "name": "Бургер курячий",
-          "weight": "300/100/50 г",
-          "price": "290",
-          "type": "food",
-          "image": "img_9944",
-          "imgW": 960,
-          "imgH": 720,
-          "menuSource": "Фото 9 · друковане меню"
-        },
-        {
-          "id": "grill-burher-svynyna-cheder",
-          "type": "food",
-          "name": "Бургер зі свининою і чеддером",
-          "weight": "300/100/50 г",
-          "price": "320",
-          "menuSource": "Фото 9 · друковане меню"
         }
       ]
     },
