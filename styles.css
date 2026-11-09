@@ -1219,7 +1219,7 @@ body.has-order-bar .footer { padding-bottom: 22px; }
   justify-self: start;
   min-height: 44px;
   padding: 8px 2px;
-  color: var(--ember-bright);
+  color: #d9633f; /* --ember-bright is too dark for small text on the sheet (WCAG AA needs 4.5:1) */
   background: none;
   border: 0;
   font-size: 0.9rem;

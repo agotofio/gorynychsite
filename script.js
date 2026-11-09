@@ -9,7 +9,8 @@
 const MENU_DATA_URL = "data/menu.json";
 const TRANSLATIONS_URL = "data/menu.en.json";
 const SIGNATURE_CATEGORY_ID = "gorynych-dishes";
-const VENUE_TIME_ZONE = "Europe/Kyiv";
+// Phones last updated before 2023 only know the capital's previous spelling.
+const VENUE_TIME_ZONES = ["Europe/Kyiv", "Europe/Kiev"];
 const LANG_KEY = "gorynych-lang";
 const ORDER_KEY = "gorynych-order";
 const MAX_ORDER_QTY = 99;
@@ -464,7 +465,7 @@ function getPriceBreakdown(item) {
   const priceParts = String(item.price ?? "").trim().split(/\s*\/\s*/).filter(Boolean);
   const unitParts = String(item.weight ?? "").split(/\s*\/\s*/).filter(Boolean);
   if (priceParts.length < 2 || priceParts.length !== unitParts.length) return null;
-  const sharedUnit = unitParts.at(-1)?.match(/\s(мл|л|кг|г)$/)?.[1];
+  const sharedUnit = unitParts[unitParts.length - 1]?.match(/\s(мл|л|кг|г)$/)?.[1];
   return priceParts.map((price, index) => ({
     price,
     unit: sharedUnit && /^\d+(?:[.,]\d+)?$/.test(unitParts[index])
@@ -1109,8 +1110,19 @@ function parseHours(hours) {
 }
 
 /** The venue's clock, not the visitor's: someone abroad still sees Chernihiv hours. */
+function venueClock() {
+  for (const timeZone of VENUE_TIME_ZONES) {
+    try {
+      return new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    } catch {
+      // This device doesn't know the zone under this name: try the next one.
+    }
+  }
+  throw new RangeError("Venue time zone is not supported");
+}
+
 function venueMinutes(now) {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: VENUE_TIME_ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(now);
+  const parts = venueClock().formatToParts(now);
   const value = (type) => Number(parts.find((part) => part.type === type).value);
   return value("hour") * 60 + value("minute");
 }

@@ -1244,7 +1244,15 @@
   }
 
   function kyivDate() {
-    return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Kyiv" }).format(new Date());
+    // Browsers last updated before 2023 only know the capital's previous spelling.
+    for (const timeZone of ["Europe/Kyiv", "Europe/Kiev"]) {
+      try {
+        return new Intl.DateTimeFormat("en-CA", { timeZone }).format(new Date());
+      } catch {
+        // Unknown zone name here: try the next one.
+      }
+    }
+    return new Date().toISOString().slice(0, 10);
   }
 
   async function openPublish() {

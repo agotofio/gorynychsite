@@ -1,9 +1,9 @@
-const CACHE_NAME = "gorynych-menu-2026-11-04";
+const CACHE_NAME = "gorynych-menu-2026-11-09";
 const APP_SHELL = [
   "./",
   "./fonts.css?v=20261104",
-  "./styles.css?v=20261104",
-  "./script.js?v=20261104",
+  "./styles.css?v=20261109",
+  "./script.js?v=20261109",
   "./data/menu.json",
   "./data/menu.en.json",
   "./assets/fonts/manrope-cyrillic-wght-normal.woff2",
@@ -51,9 +51,16 @@ self.addEventListener("fetch", (event) => {
   // The admin panel always works live and must never replace the cached public page.
   if (/\/admin\.(?:html|js|css)$/.test(requestUrl.pathname)) return;
 
+  // Only the menu page itself is the offline shell. A photo or a data file opened
+  // in its own tab is left to the browser, so it can never replace the saved page.
+  const scopePath = new URL(self.registration.scope).pathname;
+  const isNavigation =
+    event.request.mode === "navigate" &&
+    (requestUrl.pathname === scopePath || requestUrl.pathname === `${scopePath}index.html`);
+  if (event.request.mode === "navigate" && !isNavigation) return;
+
   // The page, menu and interface files stay fresh when online and fall back
   // to the last successful copy when offline.
-  const isNavigation = event.request.mode === "navigate";
   if (isNavigation || /\/data\/menu(?:\.en)?\.json$/.test(requestUrl.pathname) || /\/(?:script\.js|styles\.css|fonts\.css)$/.test(requestUrl.pathname)) {
     event.respondWith(
       fetch(event.request, { cache: "no-cache" })
