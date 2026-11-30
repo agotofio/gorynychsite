@@ -5,7 +5,7 @@
   --bg: #100e0b;
   --surface: #17140f;
   /* Translucent so the side dragons read as one whole emblem behind the cards. */
-  --card: rgba(31, 27, 21, 0.72);
+  --card: rgba(31, 27, 21, 0.94); /* nearly opaque: the side dragons must not show through the text */
   --card-hover: rgba(41, 36, 28, 0.9);
   --gold: #c8973f;
   --gold-bright: #e6b95c;

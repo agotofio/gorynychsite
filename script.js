@@ -52,7 +52,7 @@ const I18N = {
     photosLabel: "Фото страв",
     altBurger: "Фірмовий бургер «Горинич»",
     altBoard: "Дошка на компанію",
-    altSeafood: "Асорті морепродуктів",
+    altSeafood: "Морські скарби",
     altLamb: "Каре ягняти",
     controlsLabel: "Пошук і фільтри меню",
     searchLabel: "Пошук у меню",
@@ -123,7 +123,7 @@ const I18N = {
     photosLabel: "Dish photos",
     altBurger: "Gorynych signature burger",
     altBoard: "Board to share",
-    altSeafood: "Seafood platter",
+    altSeafood: "Sea Treasures platter",
     altLamb: "Rack of lamb",
     controlsLabel: "Menu search and filters",
     searchLabel: "Search the menu",
@@ -474,6 +474,17 @@ function getPriceBreakdown(item) {
   }));
 }
 
+/** "Шотландія, бленди." under the heading "Шотландія, бленди" says the same thing twice. */
+function cardDescription(item) {
+  const strip = (text) => normalize(text).replace(/[.\s]+$/, "");
+  return item.description && strip(item.description) !== strip(item.menuGroup) ? item.description : "";
+}
+
+/** Asking staff about the recipe makes sense for dishes and cocktails, not for a bottle of gin or a coffee. */
+function needsIngredientHint(category, item) {
+  return category.type === "food" || (item.tags || []).includes("cocktail");
+}
+
 function renderItem(item) {
   const hasImage = Boolean(item.image);
   const headingTag = item.menuGroup ? "h4" : "h3";
@@ -499,7 +510,7 @@ function renderItem(item) {
           <${headingTag} class="item-name"><button type="button" class="item-open" aria-haspopup="dialog">${escapeHtml(item.name)}</button></${headingTag}>
           ${priceMarkup(item)}
         </div>
-        ${item.description ? `<p class="item-desc">${escapeHtml(item.description)}</p>` : ""}
+        ${cardDescription(item) ? `<p class="item-desc">${escapeHtml(cardDescription(item))}</p>` : ""}
         ${item.portionNote ? `<p class="item-desc">${escapeHtml(t("portionNote"))}</p>` : ""}
         ${showWeight || orderMarkup
           ? `<div class="item-foot">
@@ -806,14 +817,16 @@ function openModal(id) {
           ${priceMarkup(item)}
         </div>
         ${
-          item.description && item.description !== ingredientText
+          cardDescription(item) && item.description !== ingredientText
             ? `<p class="modal-desc">${escapeHtml(item.description)}</p>`
             : ""
         }
         ${
           ingredientText
             ? `<p class="modal-ingredients"><strong>${escapeHtml(t("ingredients"))}:</strong> ${escapeHtml(ingredientText)}</p>`
-            : `<p class="modal-ingredients">${escapeHtml(t("askIngredients"))}</p>`
+            : needsIngredientHint(category, item)
+              ? `<p class="modal-ingredients">${escapeHtml(t("askIngredients"))}</p>`
+              : ""
         }
         ${item.weight ? `<p class="modal-weight">${escapeHtml(localizeUnit(item.weight))}</p>` : ""}
         ${item.portionNote ? `<p class="modal-weight">${escapeHtml(t("portionNote"))}</p>` : ""}
@@ -1455,8 +1468,15 @@ function renderMenuUpdatedDate() {
   }); // uk-UA dates already end with "р."
 }
 
+// Shown only while the guest scrolls back up: reading down the list, it would
+// sit on top of the prices and "+" buttons of the cards.
+let lastScrollY = window.scrollY;
 function updateBackToTop() {
-  els.backToTop.hidden = window.scrollY < 520;
+  const y = window.scrollY;
+  if (y < 520) els.backToTop.hidden = true;
+  else if (y < lastScrollY - 4) els.backToTop.hidden = false;
+  else if (y > lastScrollY + 4) els.backToTop.hidden = true;
+  if (Math.abs(y - lastScrollY) > 4) lastScrollY = y;
 }
 
 function registerOfflineCache() {
