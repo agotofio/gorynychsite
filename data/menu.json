@@ -17,6 +17,7 @@
     {
       "id": "gorynych-dishes",
       "name": "Страви від Горинича",
+      "group": "Основні страви",
       "note": "",
       "type": "food",
       "items": [
@@ -99,6 +100,7 @@
     {
       "id": "grill",
       "name": "Блюда із м’яса",
+      "group": "Основні страви",
       "note": "Мангал меню",
       "type": "food",
       "items": [
@@ -236,6 +238,7 @@
     {
       "id": "fish",
       "name": "Страви із риби",
+      "group": "Основні страви",
       "note": "Мангал меню",
       "type": "food",
       "items": [
@@ -263,6 +266,7 @@
     {
       "id": "hot-snacks",
       "name": "Гарячі закуски",
+      "group": "Закуски",
       "note": "",
       "type": "food",
       "items": [
@@ -524,6 +528,7 @@
     {
       "id": "cold",
       "name": "Холодні закуски",
+      "group": "Закуски",
       "note": "",
       "type": "food",
       "items": [
@@ -694,6 +699,7 @@
     {
       "id": "boards",
       "name": "Дошка на компанію",
+      "group": "Закуски",
       "note": "",
       "type": "food",
       "items": [
@@ -811,6 +817,7 @@
     {
       "id": "salads",
       "name": "Салати",
+      "group": "Салати та супи",
       "note": "",
       "type": "food",
       "items": [
@@ -1002,6 +1009,7 @@
     {
       "id": "soups",
       "name": "Перші страви",
+      "group": "Салати та супи",
       "note": "",
       "type": "food",
       "items": [
@@ -1043,6 +1051,7 @@
     {
       "id": "sides",
       "name": "Гарніри",
+      "group": "Гарніри та соуси",
       "note": "",
       "type": "food",
       "items": [
@@ -1127,6 +1136,7 @@
     {
       "id": "sauces",
       "name": "Соуси",
+      "group": "Гарніри та соуси",
       "note": "",
       "type": "food",
       "items": [
@@ -1242,13 +1252,13 @@
     {
       "id": "beer",
       "name": "Пиво кегове",
+      "group": "Пиво",
       "note": "",
       "type": "drinks",
       "items": [
         {
           "id": "beer-warsteiner",
           "name": "Warsteiner",
-          "description": "Кегове пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "120 / 160",
           "type": "drinks",
@@ -1257,7 +1267,7 @@
         {
           "id": "beer-guinness",
           "name": "Guinness",
-          "description": "Кегове темне пиво.",
+          "description": "Темне пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "140 / 190",
           "type": "drinks",
@@ -1283,7 +1293,7 @@
         {
           "id": "beer-grimbergen-blanche",
           "name": "Grimbergen Blanche",
-          "description": "Кегове пшеничне пиво.",
+          "description": "Пшеничне пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "100 / 150",
           "type": "drinks",
@@ -1292,7 +1302,7 @@
         {
           "id": "beer-grimbergen-double-ambr-e",
           "name": "Grimbergen Double-Ambrée",
-          "description": "Кегове амброве пиво.",
+          "description": "Амброве пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "100 / 150",
           "type": "drinks",
@@ -1301,7 +1311,6 @@
         {
           "id": "beer-carlsberg",
           "name": "Carlsberg",
-          "description": "Кегове пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "65 / 95",
           "type": "drinks",
@@ -1310,7 +1319,6 @@
         {
           "id": "beer-kronenbourg",
           "name": "Kronenbourg",
-          "description": "Кегове пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "60 / 85",
           "type": "drinks",
@@ -1319,7 +1327,6 @@
         {
           "id": "beer-zolotyi-lev",
           "name": "Золотий Лев",
-          "description": "Кегове пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "50 / 70",
           "type": "drinks",
@@ -1328,7 +1335,6 @@
         {
           "id": "beer-bilyi-lev",
           "name": "Білий Лев",
-          "description": "Кегове пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "50 / 70",
           "type": "drinks",
@@ -1337,7 +1343,7 @@
         {
           "id": "beer-horynych",
           "name": "Горинич",
-          "description": "Фірмове кегове пиво.",
+          "description": "Фірмове пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "50 / 70",
           "type": "drinks",
@@ -1346,7 +1352,6 @@
         {
           "id": "beer-sydr-chornytsia",
           "name": "Сидр Чорниця",
-          "description": "Кегове.",
           "weight": "0,3 / 0,5 л",
           "price": "50 / 70",
           "type": "drinks",
@@ -1355,7 +1360,7 @@
         {
           "id": "beer-dunkel",
           "name": "Дункель",
-          "description": "Кегове темне.",
+          "description": "Темне пиво.",
           "weight": "0,3 / 0,5 л",
           "price": "50 / 70",
           "type": "drinks",
@@ -1366,13 +1371,13 @@
     {
       "id": "bottled-beer",
       "name": "Пиво пляшкове",
+      "group": "Пиво",
       "note": "",
       "type": "drinks",
       "items": [
         {
           "id": "beer-grimbergen-blanche-2",
           "name": "Grimbergen Blanche",
-          "description": "Пляшкове пиво.",
           "weight": "0,3 л пляшка",
           "price": "130",
           "type": "drinks",
@@ -1381,7 +1386,6 @@
         {
           "id": "beer-grimbergen-double-ambr-e-2",
           "name": "Grimbergen Double-Ambrée",
-          "description": "Пляшкове пиво.",
           "weight": "0,3 л пляшка",
           "price": "130",
           "type": "drinks",
@@ -1390,7 +1394,6 @@
         {
           "id": "beer-grimbergen-blonde",
           "name": "Grimbergen Blonde",
-          "description": "Пляшкове пиво.",
           "weight": "0,3 л пляшка",
           "price": "130",
           "type": "drinks",
@@ -1401,13 +1404,14 @@
     {
       "id": "vodka",
       "name": "Горілка",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
         {
           "id": "spirits-koskenkorva",
           "name": "Koskenkorva",
-          "description": "Горілка, 40%.",
+          "description": "40%.",
           "weight": "50 мл",
           "price": "70",
           "type": "drinks",
@@ -1416,7 +1420,7 @@
         {
           "id": "spirits-smirnoff-red-no-21",
           "name": "Smirnoff Red No.21",
-          "description": "Горілка, 40%.",
+          "description": "40%.",
           "weight": "50 мл",
           "price": "70",
           "type": "drinks",
@@ -1425,7 +1429,7 @@
         {
           "id": "spirits-zubrowka-biala",
           "name": "Zubrowka Biala",
-          "description": "Горілка, 40%.",
+          "description": "40%.",
           "weight": "50 мл",
           "price": "50",
           "type": "drinks",
@@ -1434,7 +1438,7 @@
         {
           "id": "spirits-persha-hildiia-povazhna",
           "name": "Перша Гільдія «Поважна»",
-          "description": "Горілка, 40%.",
+          "description": "40%.",
           "weight": "50 мл",
           "price": "45",
           "type": "drinks",
@@ -1443,7 +1447,7 @@
         {
           "id": "spirits-kozatska-rada-klasychna",
           "name": "Козацька Рада «Класична»",
-          "description": "Горілка, 40%.",
+          "description": "40%.",
           "weight": "50 мл",
           "price": "45",
           "type": "drinks",
@@ -1452,7 +1456,7 @@
         {
           "id": "spirits-kozatska-rada-pertseva",
           "name": "Козацька Рада «Перцева»",
-          "description": "Горілка, 40%.",
+          "description": "40%.",
           "weight": "50 мл",
           "price": "45",
           "type": "drinks",
@@ -1463,6 +1467,7 @@
     {
       "id": "brandy",
       "name": "Коньяк, бренді",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
@@ -1510,13 +1515,13 @@
     {
       "id": "gin",
       "name": "Джин",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
         {
           "id": "spirits-tanqueray-london-dry",
           "name": "Tanqueray London Dry",
-          "description": "Джин.",
           "weight": "50 мл",
           "price": "120",
           "type": "drinks",
@@ -1525,7 +1530,6 @@
         {
           "id": "spirits-gordons-premium-pink",
           "name": "Gordon's Premium Pink",
-          "description": "Джин.",
           "weight": "50 мл",
           "price": "120",
           "type": "drinks",
@@ -1534,7 +1538,6 @@
         {
           "id": "spirits-gordons-london-dry",
           "name": "Gordon's London Dry",
-          "description": "Джин.",
           "weight": "50 мл",
           "price": "110",
           "type": "drinks",
@@ -1543,7 +1546,6 @@
         {
           "id": "spirits-gordons-passionfruit",
           "name": "Gordon's Passionfruit",
-          "description": "Джин.",
           "weight": "50 мл",
           "price": "120",
           "type": "drinks",
@@ -1554,6 +1556,7 @@
     {
       "id": "tequila",
       "name": "Текіла",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
@@ -1580,13 +1583,13 @@
     {
       "id": "rum",
       "name": "Ром",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
         {
           "id": "spirits-captain-morgan-black-spiced",
           "name": "Captain Morgan Black Spiced",
-          "description": "Ром.",
           "weight": "50 мл",
           "price": "120",
           "type": "drinks",
@@ -1595,7 +1598,6 @@
         {
           "id": "spirits-captain-morgan-dark",
           "name": "Captain Morgan Dark",
-          "description": "Ром.",
           "weight": "50 мл",
           "price": "110",
           "type": "drinks",
@@ -1604,7 +1606,6 @@
         {
           "id": "spirits-captain-morgan-white",
           "name": "Captain Morgan White",
-          "description": "Ром.",
           "weight": "50 мл",
           "price": "110",
           "type": "drinks",
@@ -1613,7 +1614,6 @@
         {
           "id": "spirits-captain-morgan-original-spiced-gold",
           "name": "Captain Morgan Original Spiced Gold",
-          "description": "Ром.",
           "weight": "50 мл",
           "price": "140",
           "type": "drinks",
@@ -1624,13 +1624,13 @@
     {
       "id": "ice-shot",
       "name": "Крижаний шот",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
         {
           "id": "spirits-j-germeister",
           "name": "Jägermeister",
-          "description": "Крижаний шот.",
           "weight": "50 мл",
           "price": "120",
           "type": "drinks",
@@ -1641,6 +1641,7 @@
     {
       "id": "whiskey",
       "name": "Віскі",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
@@ -1759,13 +1760,13 @@
     {
       "id": "liqueurs",
       "name": "Лікери",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
         {
           "id": "whiskey-cointreau",
           "name": "Cointreau",
-          "description": "Лікер.",
           "weight": "50 мл",
           "price": "110",
           "type": "drinks",
@@ -1774,7 +1775,6 @@
         {
           "id": "whiskey-baileys-the-original",
           "name": "Baileys The Original",
-          "description": "Лікер.",
           "weight": "50 мл",
           "price": "100",
           "type": "drinks",
@@ -1783,7 +1783,6 @@
         {
           "id": "whiskey-becherovka",
           "name": "Becherovka",
-          "description": "Лікер.",
           "weight": "50 мл",
           "price": "100",
           "type": "drinks",
@@ -1792,7 +1791,6 @@
         {
           "id": "whiskey-sambuca-antica-classic",
           "name": "Sambuca Antica Classic",
-          "description": "Лікер.",
           "weight": "50 мл",
           "price": "90",
           "type": "drinks",
@@ -1801,7 +1799,6 @@
         {
           "id": "whiskey-xenta-absenta",
           "name": "Xenta Absenta",
-          "description": "Лікер.",
           "weight": "50 мл",
           "price": "100",
           "type": "drinks",
@@ -1812,13 +1809,13 @@
     {
       "id": "infusions",
       "name": "Фірмові наливки",
+      "group": "Міцний алкоголь",
       "note": "50 мл",
       "type": "drinks",
       "items": [
         {
           "id": "infusions-khrinovukha",
           "name": "Хріновуха",
-          "description": "Фірмова наливка.",
           "weight": "50 мл",
           "price": "35",
           "type": "drinks",
@@ -1827,7 +1824,6 @@
         {
           "id": "infusions-zubrivka",
           "name": "Зубрівка",
-          "description": "Фірмова наливка.",
           "weight": "50 мл",
           "price": "35",
           "type": "drinks",
@@ -1836,7 +1832,6 @@
         {
           "id": "infusions-vyshnia-z-chornoslyvom",
           "name": "Вишня з чорносливом",
-          "description": "Фірмова наливка.",
           "weight": "50 мл",
           "price": "40",
           "type": "drinks",
@@ -1845,7 +1840,6 @@
         {
           "id": "infusions-bananova",
           "name": "Бананова",
-          "description": "Фірмова наливка.",
           "weight": "50 мл",
           "price": "40",
           "type": "drinks",
@@ -1854,7 +1848,6 @@
         {
           "id": "infusions-zhuravlyna",
           "name": "Журавлина",
-          "description": "Фірмова наливка.",
           "weight": "50 мл",
           "price": "40",
           "type": "drinks",
@@ -1863,7 +1856,6 @@
         {
           "id": "infusions-drakonivka",
           "name": "Драконівка",
-          "description": "Фірмова наливка.",
           "weight": "50 мл",
           "price": "40",
           "type": "drinks",
@@ -1872,7 +1864,6 @@
         {
           "id": "infusions-lymonchello",
           "name": "Лимончелло",
-          "description": "Фірмова наливка.",
           "weight": "50 мл",
           "price": "40",
           "type": "drinks",
@@ -1956,6 +1947,7 @@
     {
       "id": "sparkling-wine",
       "name": "Ігристі вина",
+      "group": "Вино",
       "note": "150 мл / пляшка",
       "type": "drinks",
       "items": [
@@ -2000,6 +1992,7 @@
     {
       "id": "wine",
       "name": "Вина",
+      "group": "Вино",
       "note": "150 мл / пляшка",
       "type": "drinks",
       "items": [
@@ -2137,7 +2130,8 @@
     },
     {
       "id": "special-cocktails",
-      "name": "NEW Коктейлі",
+      "name": "Новинки",
+      "group": "Коктейлі",
       "note": "",
       "type": "drinks",
       "items": [
@@ -2447,7 +2441,8 @@
     },
     {
       "id": "cocktails",
-      "name": "Коктейлі",
+      "name": "Класичні та авторські",
+      "group": "Коктейлі",
       "note": "",
       "type": "drinks",
       "items": [
@@ -3023,6 +3018,7 @@
     {
       "id": "beer-cocktails",
       "name": "Пивні коктейлі",
+      "group": "Коктейлі",
       "note": "",
       "type": "drinks",
       "items": [
@@ -3087,6 +3083,7 @@
     {
       "id": "coffee-tea",
       "name": "Кава та гарячі напої",
+      "group": "Кава, чай і гарячі напої",
       "note": "",
       "type": "drinks",
       "items": [
@@ -3135,6 +3132,7 @@
     {
       "id": "coffee-extras",
       "name": "Додатково",
+      "group": "Кава, чай і гарячі напої",
       "note": "",
       "type": "drinks",
       "items": [
@@ -3175,6 +3173,7 @@
     {
       "id": "home-tea",
       "name": "Чай домашній",
+      "group": "Кава, чай і гарячі напої",
       "note": "",
       "type": "drinks",
       "items": [
@@ -3223,6 +3222,7 @@
     {
       "id": "brewed-tea",
       "name": "Чай заварний",
+      "group": "Кава, чай і гарячі напої",
       "note": "",
       "type": "drinks",
       "items": [
@@ -3266,6 +3266,7 @@
     {
       "id": "hot-cocktails",
       "name": "Гарячі алкогольні коктейлі",
+      "group": "Кава, чай і гарячі напої",
       "note": "",
       "type": "drinks",
       "items": [

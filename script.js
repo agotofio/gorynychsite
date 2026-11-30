@@ -264,6 +264,7 @@ function localizeMenu(source) {
       ...category,
       name: tr(category.name),
       note: localizeUnit(tr(category.note)),
+      group: tr(category.group),
       items: category.items.map((item) => ({
         ...item,
         name: tr(item.name),
@@ -304,7 +305,6 @@ let order = readOrder();
 let activeFilter = location.hash === "#unknown" ? "unknown" : "all";
 let searchTerm = "";
 let debounceHandle = null;
-let navObserver = null;
 let lastFocusedBeforeModal = null;
 let initialHashPending = true;
 
@@ -342,6 +342,7 @@ function itemMatchesSearch(category, item, term) {
   if (!term) return true;
   const haystack = normalize(
     [
+      category.group,
       category.name,
       item.name,
       ...(item.aliases || []),
@@ -409,47 +410,119 @@ function escapeHtml(value = "") {
     .replace(/'/g, "&#39;");
 }
 
-function renderNav(categories) {
-  const activeId = categories[0]?.id;
-  els.sectionNav.innerHTML = categories
-    .map(
-      (category) => `
-        <button type="button" class="${category.id === activeId ? "active" : ""}"
-          data-target="${escapeHtml(category.id)}"
-          aria-label="${escapeHtml(`${category.name}, ${category.items.length} ${pluralizeResults(category.items.length)}`)}"
-          aria-current="${category.id === activeId ? "true" : "false"}">
-          <span>${escapeHtml(category.name)}</span>
-          <span class="nav-count" aria-hidden="true">${category.items.length}</span>
-        </button>
-      `
-    )
+/* Sections that follow each other with the same `group` ("Міцний алкоголь") form one
+   group in the navigation and get a shared heading in the menu. */
+
+let navCategories = [];
+let navActiveId = "";
+let navCompact = null;
+
+function groupCategories(categories) {
+  const groups = [];
+  categories.forEach((category) => {
+    const last = groups[groups.length - 1];
+    if (category.group && last?.name === category.group) last.categories.push(category);
+    else groups.push({ name: category.group || "", categories: [category] });
+  });
+  return groups.map((group) => ({
+    ...group,
+    // A group with one section left (for example after a filter) shows just that section.
+    isGroup: Boolean(group.name) && group.categories.length > 1,
+    anchorId: `group-${group.categories[0].id}`,
+    count: group.categories.reduce((sum, category) => sum + category.items.length, 0),
+  }));
+}
+
+function groupKey(categoryId) {
+  const category = navCategories.find((c) => c.id === categoryId);
+  return category?.group ? `group:${category.group}` : `section:${categoryId}`;
+}
+
+function isCompactNav() {
+  return window.innerWidth <= SIDEBAR_BREAKPOINT;
+}
+
+function countLabel(name, count) {
+  return escapeHtml(`${name}, ${count} ${pluralizeResults(count)}`);
+}
+
+function navSectionButton(category, extraClass = "") {
+  const isActive = category.id === navActiveId;
+  return `
+    <button type="button" class="${extraClass} ${isActive ? "active" : ""}"
+      data-target="${escapeHtml(category.id)}"
+      aria-label="${countLabel(category.name, category.items.length)}"
+      aria-current="${isActive ? "true" : "false"}">
+      <span>${escapeHtml(category.name)}</span>
+      <span class="nav-count" aria-hidden="true">${category.items.length}</span>
+    </button>`;
+}
+
+function navGroupButton(group) {
+  return `
+    <button type="button" class="nav-group"
+      data-target="${escapeHtml(group.categories[0].id)}" data-anchor="${escapeHtml(group.anchorId)}"
+      aria-label="${countLabel(group.name, group.count)}">
+      <span>${escapeHtml(group.name)}</span>
+      <span class="nav-count" aria-hidden="true">${group.count}</span>
+    </button>`;
+}
+
+function renderNav(categories = navCategories) {
+  navCategories = categories;
+  if (!categories.some((category) => category.id === navActiveId)) navActiveId = categories[0]?.id || "";
+  navCompact = isCompactNav();
+  els.sectionNav.innerHTML = groupCategories(categories)
+    .map((group) => {
+      if (!group.isGroup) return navSectionButton(group.categories[0]);
+      const isOpen = group.categories.some((category) => category.id === navActiveId);
+      // The one-line bar on phones and tablets lists sections only for the open group.
+      if (navCompact && !isOpen) return navGroupButton(group);
+      return `
+        <div class="nav-group-block ${isOpen ? "open" : ""}" role="group" aria-label="${escapeHtml(group.name)}">
+          ${navGroupButton(group)}
+          ${group.categories.map((category) => navSectionButton(category, "nav-sub")).join("")}
+        </div>`;
+    })
     .join("");
 }
 
 els.sectionNav.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-target]");
   if (!button) return;
-  const target = document.getElementById(button.dataset.target);
-  setActiveNavButton(button.dataset.target);
-  scrollToMenuSection(target, prefersReducedMotion() ? "instant" : "smooth");
+  // A group button scrolls to the group heading and opens its first section.
+  const target = document.getElementById(button.dataset.anchor || button.dataset.target)
+    || document.getElementById(button.dataset.target);
+  jumpToSection(button.dataset.target, target, prefersReducedMotion() ? "instant" : "smooth");
   history.replaceState(null, "", `#${button.dataset.target}`);
 });
 
 function setActiveNavButton(targetId) {
+  if (!navCategories.some((category) => category.id === targetId)) return;
+  const previousId = navActiveId;
+  navActiveId = targetId;
+  if (navCompact && groupKey(previousId) !== groupKey(targetId)) renderNav();
+
   let activeButton = null;
-  els.sectionNav.querySelectorAll("button").forEach((el) => {
+  els.sectionNav.querySelectorAll("button[data-target]:not(.nav-group)").forEach((el) => {
     const isActive = el.dataset.target === targetId;
     el.classList.toggle("active", isActive);
     el.setAttribute("aria-current", isActive ? "true" : "false");
     if (isActive) activeButton = el;
   });
+  els.sectionNav.querySelectorAll(".nav-group-block").forEach((block) => {
+    block.classList.toggle("open", block.contains(activeButton));
+  });
   if (!activeButton) return;
   // Scroll only the category list. scrollIntoView would also move the page and
   // could cancel a long menu jump when the observer highlights a new section.
-  if (window.innerWidth <= SIDEBAR_BREAKPOINT) {
+  if (navCompact) {
     const scroller = els.sectionNav;
     const bounds = scroller.getBoundingClientRect();
-    const rect = activeButton.getBoundingClientRect();
+    const block = activeButton.closest(".nav-group-block");
+    // A group that fits on the screen is shown whole, its name included.
+    const fits = block && block.getBoundingClientRect().width <= bounds.width;
+    const rect = (fits ? block : activeButton).getBoundingClientRect();
     scroller.scrollLeft += rect.left - bounds.left - (bounds.width - rect.width) / 2;
   } else {
     const scroller = els.sectionNav.closest(".section-nav");
@@ -485,9 +558,9 @@ function needsIngredientHint(category, item) {
   return category.type === "food" || (item.tags || []).includes("cocktail");
 }
 
-function renderItem(item) {
+function renderItem(item, level = 2) {
   const hasImage = Boolean(item.image);
-  const headingTag = item.menuGroup ? "h4" : "h3";
+  const headingTag = `h${item.menuGroup ? level + 2 : level + 1}`;
   const photo = hasImage
     ? `<picture class="item-photo-wrap">
         ${hasAvif(item.image) ? `<source srcset="assets/dishes/thumbs/${item.image}.avif" type="image/avif">` : ""}
@@ -523,15 +596,15 @@ function renderItem(item) {
   `;
 }
 
-function renderCategoryItems(category) {
+function renderCategoryItems(category, level = 2) {
   let previousGroup = "";
   return category.items.map((item) => {
     const group = item.menuGroup || "";
     const heading = group && group !== previousGroup
-      ? `<h3 class="menu-group-heading">${escapeHtml(group)}</h3>`
+      ? `<h${level + 1} class="menu-group-heading">${escapeHtml(group)}</h${level + 1}>`
       : "";
     previousGroup = group;
-    return heading + renderItem(item);
+    return heading + renderItem(item, level);
   }).join("");
 }
 
@@ -625,6 +698,21 @@ function updateFilterAvailability() {
   els.resetFilters.hidden = !searchTerm.trim() && activeFilter === "all";
 }
 
+function sectionMarkup(category, level) {
+  const heading = `h${level}`;
+  return `
+    <section class="menu-section ${level === 3 ? "in-group" : ""} ${category.id === SIGNATURE_CATEGORY_ID ? "is-signature" : ""}" id="${escapeHtml(category.id)}" aria-labelledby="${escapeHtml(category.id)}-heading">
+      <div class="section-head">
+        ${category.id === SIGNATURE_CATEGORY_ID ? `<p class="section-eyebrow">${escapeHtml(t("signature"))}</p>` : ""}
+        <${heading} id="${escapeHtml(category.id)}-heading">${escapeHtml(category.name)}</${heading}>
+        <p>${escapeHtml(category.note || "")}</p>
+      </div>
+      <div class="items-grid">
+        ${renderCategoryItems(category, level)}
+      </div>
+    </section>`;
+}
+
 function renderSections() {
   updateFilterAvailability();
   const categories = getVisibleCategories();
@@ -643,27 +731,20 @@ function renderSections() {
         <button type="button" class="empty-reset" id="emptyResetBtn">${escapeHtml(t("emptyReset"))}</button>
       </div>`;
     document.getElementById("emptyResetBtn")?.addEventListener("click", () => resetMenuView());
-    navObserver?.disconnect();
     return;
   }
 
   els.sectionNav.closest(".section-nav").hidden = false;
+  navActiveId = "";
   renderNav(categories);
-  els.menuGrid.innerHTML = categories
-    .map(
-      (category) => `
-        <section class="menu-section ${category.id === SIGNATURE_CATEGORY_ID ? "is-signature" : ""}" id="${escapeHtml(category.id)}" aria-labelledby="${escapeHtml(category.id)}-heading">
-          <div class="section-head">
-            ${category.id === SIGNATURE_CATEGORY_ID ? `<p class="section-eyebrow">${escapeHtml(t("signature"))}</p>` : ""}
-            <h2 id="${escapeHtml(category.id)}-heading">${escapeHtml(category.name)}</h2>
-            <p>${escapeHtml(category.note || "")}</p>
-          </div>
-          <div class="items-grid">
-            ${renderCategoryItems(category)}
-          </div>
-        </section>
-      `
-    )
+  els.menuGrid.innerHTML = groupCategories(categories)
+    .map((group) => {
+      const level = group.isGroup ? 3 : 2;
+      const sections = group.categories.map((category) => sectionMarkup(category, level)).join("");
+      return group.isGroup
+        ? `<h2 class="menu-supergroup" id="${escapeHtml(group.anchorId)}" data-first="${escapeHtml(group.categories[0].id)}">${escapeHtml(group.name)}</h2>${sections}`
+        : sections;
+    })
     .join("");
 
   setupNavHighlightObserver();
@@ -709,24 +790,64 @@ function scrollToMenuStart() {
   if (window.scrollY > top) window.scrollTo({ top, behavior: "instant" });
 }
 
-function setupNavHighlightObserver() {
-  navObserver?.disconnect();
-  const sectionEls = [...document.querySelectorAll(".menu-section")];
-  if (!sectionEls.length || !("IntersectionObserver" in window)) return;
+/* The highlighted section is the last one whose top has passed a line just under the
+   sticky bars. Working from positions (not from sections crossing the line) keeps it right
+   after a jump that lands in the gap between sections or on a group heading. */
 
-  // A one-pixel line just under the sticky bars: exactly one section crosses
-  // it at a time, so the highlight is right in both scroll directions.
-  const inset = Math.min(Math.ceil(stickyInset()) + 16, Math.floor(window.innerHeight * 0.6));
-  navObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) setActiveNavButton(entry.target.id);
-      });
-    },
-    { rootMargin: `-${inset}px 0px -${window.innerHeight - inset - 1}px 0px`, threshold: 0 }
-  );
-  sectionEls.forEach((el) => navObserver.observe(el));
+let navScanFrame = 0;
+let navPinnedId = null; // a section the guest chose: kept while the page scrolls to it
+let navPinTimer = null;
+
+function sectionLine() {
+  return Math.min(Math.ceil(stickyInset()) + 16, Math.floor(window.innerHeight * 0.6));
 }
+
+function updateActiveSection() {
+  navScanFrame = 0;
+  if (navPinnedId) return;
+  const markers = [...els.menuGrid.querySelectorAll(".menu-section, .menu-supergroup")];
+  if (!markers.length) return;
+  const line = sectionLine();
+  let current = markers[0];
+  for (const marker of markers) {
+    if (marker.getBoundingClientRect().top > line + 1) break;
+    current = marker;
+  }
+  // The last sections are too short to reach the line: at the very bottom, the last one is current.
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  if (atBottom) current = markers[markers.length - 1];
+  const id = current.dataset.first || current.id;
+  if (id !== navActiveId) setActiveNavButton(id);
+}
+
+function setupNavHighlightObserver() {
+  cancelAnimationFrame(navScanFrame);
+  navScanFrame = requestAnimationFrame(updateActiveSection);
+}
+
+/** Scrolls to a section the guest picked and keeps it highlighted until the scroll settles. */
+function jumpToSection(sectionId, anchor, behavior) {
+  navPinnedId = sectionId;
+  clearTimeout(navPinTimer);
+  navPinTimer = setTimeout(() => { navPinnedId = null; }, 1200);
+  setActiveNavButton(sectionId);
+  scrollToMenuSection(anchor, behavior);
+}
+
+window.addEventListener("scroll", () => {
+  if (navPinnedId) {
+    // Released once the scroll has been quiet for a moment.
+    clearTimeout(navPinTimer);
+    navPinTimer = setTimeout(() => { navPinnedId = null; }, 150);
+    return;
+  }
+  if (!navScanFrame && menu) navScanFrame = requestAnimationFrame(updateActiveSection);
+}, { passive: true });
+
+// The guest taking over the scroll ends the pin at once.
+["wheel", "touchstart", "keydown"].forEach((type) => {
+  window.addEventListener(type, () => { navPinnedId = null; }, { passive: true });
+});
 
 /* ---------------------------------------------------------------------- */
 /* Hash navigation (deep links like /#grill)                              */
@@ -737,10 +858,7 @@ function applyHashOnRender(categories) {
   if (!hash) return;
   const target = document.getElementById(hash);
   if (target && categories.some((c) => c.id === hash)) {
-    requestAnimationFrame(() => {
-      scrollToMenuSection(target);
-      setActiveNavButton(hash);
-    });
+    requestAnimationFrame(() => jumpToSection(hash, target, "instant"));
   }
 }
 
@@ -753,8 +871,7 @@ window.addEventListener("hashchange", () => {
   }
   const target = hash && document.getElementById(hash);
   if (target?.classList.contains("menu-section")) {
-    scrollToMenuSection(target, prefersReducedMotion() ? "instant" : "smooth");
-    setActiveNavButton(hash);
+    jumpToSection(hash, target, prefersReducedMotion() ? "instant" : "smooth");
   }
 });
 
@@ -1295,6 +1412,7 @@ function validateMenuData(data) {
         id: categoryId,
         name: String(category.name ?? "").trim() || `Розділ ${categoryIndex + 1}`,
         note: String(category.note ?? "").trim(),
+        group: String(category.group ?? "").trim(),
         type: category.type === "drinks" ? "drinks" : "food",
       };
 
@@ -1554,6 +1672,8 @@ updateHeaderHeight();
 let resizeHandle = null;
 window.addEventListener("resize", () => {
   updateHeaderHeight();
+  // Crossing the sidebar breakpoint switches between the full list and the one-line bar.
+  if (navCategories.length && isCompactNav() !== navCompact) renderNav();
   // Phone address bars fire resize constantly while scrolling.
   clearTimeout(resizeHandle);
   resizeHandle = setTimeout(setupNavHighlightObserver, 150);

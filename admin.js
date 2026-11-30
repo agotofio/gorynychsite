@@ -365,6 +365,7 @@
       if (old.name !== c.name) list.push(`Раздел переименован: <em>${esc(old.name)}</em> → <b>${esc(c.name)}</b>`);
       if ((old.available !== false) !== (c.available !== false)) list.push(`Раздел <b>${esc(c.name)}</b>: ${c.available === false ? "скрыт" : "снова показан"}`);
       if ((old.note || "") !== (c.note || "")) list.push(`Раздел <b>${esc(c.name)}</b>: подпись изменена`);
+      if ((old.group || "") !== (c.group || "")) list.push(`Раздел <b>${esc(c.name)}</b>: группа ${c.group ? `«${esc(c.group)}»` : "убрана"}`);
       if (old.type !== c.type) list.push(`Раздел <b>${esc(c.name)}</b>: тип изменён`);
     });
     base.categories.forEach((c) => {
@@ -943,6 +944,11 @@
             <input id="catName" type="text" value="${esc(category?.name ?? "")}" maxlength="80" required>
             <small class="err" id="catNameErr" hidden>Введите название</small>
           </label>
+          <label class="field"><span>Группа (необязательно)</span>
+            <input id="catGroup" type="text" value="${esc(category?.group ?? "")}" maxlength="60" list="catGroupList" placeholder="Например: Міцний алкоголь" autocomplete="off">
+            <datalist id="catGroupList">${[...new Set(state.menu.categories.map((c) => c.group).filter(Boolean))].map((g) => `<option value="${esc(g)}"></option>`).join("")}</datalist>
+            <small>Разделы одной группы стоят рядом и на сайте идут под общим заголовком</small>
+          </label>
           <label class="field"><span>Куда относится</span>
             <select id="catType">
               <option value="food" ${category?.type !== "drinks" ? "selected" : ""}>Кухня</option>
@@ -991,6 +997,7 @@
       if (!name) return $("catName").focus();
       const type = $("catType").value;
       const note = $("catNote").value.trim();
+      const group = $("catGroup").value.trim();
       modal.close();
       if (category) {
         commit(() => {
@@ -998,6 +1005,7 @@
           target.name = name;
           target.type = type;
           target.note = note;
+          setGroup(target, group);
           if ($("catAvailable").checked) delete target.available;
           else target.available = false;
           target.items.forEach((item) => { if (!item.pending) item.type = type; });
@@ -1008,7 +1016,9 @@
         commit(() => {
           // New sections go before the review list, which always stays last.
           const at = state.menu.categories.findIndex((c) => c.id === UNKNOWN_ID);
-          state.menu.categories.splice(at >= 0 ? at : state.menu.categories.length, 0, { id, name, note, type, items: [] });
+          const created = { id, name, note, type, items: [] };
+          state.menu.categories.splice(at >= 0 ? at : state.menu.categories.length, 0, created);
+          setGroup(created, group);
         });
         state.selected = id;
         state.filter = "all";
@@ -1019,6 +1029,22 @@
     });
     modal.showModal();
     $("catName").focus();
+  }
+
+  /** A group only works as one block: a section joining it moves right after the group's last section. */
+  function setGroup(category, group) {
+    if (group) category.group = group;
+    else delete category.group;
+    if (!group) return;
+    const cats = state.menu.categories;
+    const members = cats.filter((c) => c !== category && c.group === group);
+    if (!members.length) return;
+    const from = cats.indexOf(category);
+    const last = cats.indexOf(members[members.length - 1]);
+    const first = cats.indexOf(members[0]);
+    if (from >= first - 1 && from <= last + 1) return; // already next to the group
+    cats.splice(from, 1);
+    cats.splice(cats.indexOf(members[members.length - 1]) + 1, 0, category);
   }
 
   async function deleteCategory(id) {

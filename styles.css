@@ -50,7 +50,7 @@ body.modal-open { overflow: hidden; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: inherit; text-decoration: none; }
-h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; }
 
 :focus-visible {
   outline: 2px solid var(--gold-bright);
@@ -449,6 +449,18 @@ h1 {
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
+/* Sidebar: group name as a small heading, its sections indented below. */
+.nav-group-block { display: grid; gap: 3px; margin-top: 6px; }
+.section-nav .nav-group {
+  min-height: 34px;
+  color: var(--gold-bright);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.section-nav .nav-sub { padding-left: 22px; }
+
 .nav-count {
   flex: 0 0 auto;
   color: var(--muted);
@@ -490,12 +502,26 @@ h1 {
   background: var(--gold-bright);
 }
 
-.section-head h2 {
+/* h2 for a stand-alone section, h3 for a section inside a group. */
+.section-head :is(h2, h3) {
   font-family: var(--display);
   font-weight: 700;
   font-size: 1.6rem;
   line-height: 1.15;
 }
+
+/* Group heading ("Міцний алкоголь") above its sections. */
+.menu-supergroup {
+  margin: 10px 0 16px;
+  color: var(--gold-bright);
+  font-family: var(--display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  scroll-margin-top: 140px;
+}
+.menu-supergroup:first-child { margin-top: 0; }
+.menu-section.in-group .section-head h3 { font-size: 1.35rem; }
 
 .section-head p {
   color: var(--muted);
@@ -918,6 +944,22 @@ h1 {
     border-color: var(--line);
     border-radius: 999px;
   }
+
+  /* One-line bar: a closed group is one pill; the open one shows its sections inside a frame. */
+  .nav-group-block {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 4px;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    background: rgba(200, 151, 63, 0.08);
+  }
+  .section-nav .nav-group { letter-spacing: 0.04em; }
+  .nav-group-block .nav-group { border-color: transparent; }
+  .section-nav .nav-sub { min-height: 34px; padding: 5px 12px; border-color: transparent; }
+  .section-nav .nav-sub.active { border-color: var(--ember-bright); }
 }
 
 /* ---------- Phones ---------- */
@@ -960,7 +1002,9 @@ h1 {
   .controls { padding-top: 10px; padding-bottom: 10px; }
 
   .menu-section { margin-bottom: 26px; }
-  .section-head h2 { font-size: 1.35rem; }
+  .section-head :is(h2, h3) { font-size: 1.35rem; }
+  .menu-section.in-group .section-head h3 { font-size: 1.2rem; }
+  .menu-supergroup { font-size: 1.6rem; margin-top: 6px; }
 
   .items-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .menu-item { grid-template-columns: 92px minmax(0, 1fr); min-height: 92px; }
@@ -1274,7 +1318,7 @@ body.has-order-bar .footer { padding-bottom: 22px; }
   .topbar, .photo-strip, .controls, .section-nav, .quick-actions, .back-to-top, .modal, .intro-dragon-watermark, .order-bar, .item-order, .open-status { display: none !important; }
   .intro { padding: 0 0 12px; grid-template-columns: 1fr; }
   .intro-copy { padding: 0; background: none; border: 0; color: #000; }
-  .intro-meta, .eyebrow, .section-head p, .item-desc, .item-meta, .item-price, .price-part small, .section-head h2 { color: #000; }
+  .intro-meta, .eyebrow, .section-head p, .item-desc, .item-meta, .item-price, .price-part small, .section-head :is(h2, h3), .menu-supergroup { color: #000; }
   .menu-layout { display: block; padding: 0; }
   .menu-item { grid-template-columns: 1fr; min-height: 0; background: none; border: 0; border-bottom: 1px solid #ccc; border-radius: 0; break-inside: avoid; }
   .item-photo-wrap { display: none; }
