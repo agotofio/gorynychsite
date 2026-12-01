@@ -1420,7 +1420,9 @@
     }
   }
 
+  /** The public address: the own domain once set (static-menu.js), else the GitHub Pages one. */
   function siteUrl() {
+    if (window.GorynychStaticMenu?.SITE_URL) return window.GorynychStaticMenu.SITE_URL;
     const [owner, name] = state.session.repo.split("/");
     return `https://${owner}.github.io/${name}/`;
   }
