@@ -10,6 +10,7 @@
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.GorynychStaticMenu = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, () => {
+  // The public address of the site. tools/set-domain.mjs changes it everywhere at once.
   const SITE_URL = "https://agotofio.github.io/gorynychsite/";
   const HTML_START = "<!-- static-menu:start -->";
   const HTML_END = "<!-- static-menu:end -->";
@@ -108,5 +109,5 @@
     return replaceBetween(withHtml, LD_START, LD_END, renderJsonLd(menu, siteUrl));
   }
 
-  return { applyToIndex, renderHtml, renderJsonLd, publicCategories };
+  return { applyToIndex, renderHtml, renderJsonLd, publicCategories, SITE_URL };
 });

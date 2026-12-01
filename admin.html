@@ -60,15 +60,15 @@
           <button class="icon-btn" id="undoBtn" type="button" title="Отменить (Ctrl+Z)" aria-label="Отменить"></button>
           <button class="icon-btn" id="redoBtn" type="button" title="Вернуть (Ctrl+Y)" aria-label="Вернуть"></button>
           <button class="icon-btn" id="settingsBtn" type="button" title="Контакты и подключение" aria-label="Контакты и подключение"></button>
-          <button class="btn btn-ghost" id="previewBtn" type="button"></button>
-          <button class="btn btn-primary" id="publishBtn" type="button"></button>
+          <button class="btn btn-ghost" id="previewBtn" type="button" aria-label="Предпросмотр"></button>
+          <button class="btn btn-primary" id="publishBtn" type="button" aria-label="Опубликовать"></button>
         </div>
       </header>
 
-      <div class="workspace">
+      <main class="workspace">
         <nav class="sidebar" aria-label="Разделы меню">
           <div class="side-scroll" id="catList"></div>
-          <button class="side-add" id="addCatBtn" type="button"></button>
+          <button class="side-add" id="addCatBtn" type="button" aria-label="Добавить раздел"></button>
         </nav>
 
         <section class="content" aria-labelledby="listTitle">
@@ -76,7 +76,7 @@
             <div class="title-row">
               <h1 id="listTitle"></h1>
               <button class="icon-btn" id="editCatBtn" type="button" title="Настроить раздел" aria-label="Настроить раздел" hidden></button>
-              <button class="btn btn-primary add-item" id="addItemBtn" type="button"></button>
+              <button class="btn btn-primary add-item" id="addItemBtn" type="button" aria-label="Добавить позицию"></button>
             </div>
             <div class="tools">
               <label class="search">
@@ -88,7 +88,7 @@
           </div>
           <div class="rows" id="rows"></div>
         </section>
-      </div>
+      </main>
     </div>
 
     <dialog class="sheet" id="editor" aria-labelledby="editorTitle"></dialog>
@@ -110,7 +110,7 @@
 
     <div class="toast-wrap" id="toasts" aria-live="polite"></div>
 
-    <script src="static-menu.js?v=20261104"></script>
-    <script src="admin.js?v=20261104"></script>
+    <script src="static-menu.js?v=20261201"></script>
+    <script src="admin.js?v=20261201"></script>
   </body>
 </html>
