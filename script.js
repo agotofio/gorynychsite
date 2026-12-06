@@ -48,6 +48,15 @@ const I18N = {
     bookTable: "Забронювати стіл",
     route: "Маршрут",
     review: "Відгук у Google",
+    locationEyebrow: "Як нас знайти",
+    locationTitle: "Ми на карті",
+    addressLabel: "Адреса",
+    hoursLabel: "Години роботи",
+    phoneLabel: "Телефон",
+    daily: "Щодня",
+    buildRoute: "Прокласти маршрут",
+    openInMaps: "Відкрити в Google Maps",
+    mapTitle: "Карта: Art-Pub Gorynych, просп. Перемоги, 104, Чернігів",
     photosLabel: "Фото страв",
     altBurger: "Фірмовий бургер «Горинич»",
     altBoard: "Дошка на компанію",
@@ -119,6 +128,15 @@ const I18N = {
     bookTable: "Book a table",
     route: "Directions",
     review: "Google review",
+    locationEyebrow: "How to find us",
+    locationTitle: "Find us on the map",
+    addressLabel: "Address",
+    hoursLabel: "Opening hours",
+    phoneLabel: "Phone",
+    daily: "Daily",
+    buildRoute: "Get directions",
+    openInMaps: "Open in Google Maps",
+    mapTitle: "Map: Art-Pub Gorynych, 104 Peremohy Ave, Chernihiv",
     photosLabel: "Dish photos",
     altBurger: "Gorynych signature burger",
     altBoard: "Board to share",
@@ -235,6 +253,7 @@ function applyStaticText() {
   document.querySelectorAll("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
+  document.querySelectorAll("[data-i18n-title]").forEach((el) => { el.title = t(el.dataset.i18nTitle); });
   const langSwitch = document.getElementById("langSwitch");
   langSwitch.textContent = lang === "en" ? "UK" : "EN";
   langSwitch.lang = lang === "en" ? "uk" : "en";
@@ -1400,6 +1419,14 @@ function applyVenueInfo(meta = {}) {
     document.querySelectorAll('[data-venue-link="map"], [data-venue-link="review"]').forEach((link) => {
       link.href = `https://www.google.com/maps/search/?api=1&query=${query}`;
     });
+    document.querySelectorAll('[data-venue-link="directions"]').forEach((link) => {
+      link.href = `https://www.google.com/maps/dir/?api=1&destination=${query}`;
+    });
+    const mapFrame = document.getElementById("venueMap");
+    if (mapFrame) {
+      const src = `https://maps.google.com/maps?q=${query}&hl=${lang === "en" ? "en" : "uk"}&z=16&output=embed`;
+      if (mapFrame.getAttribute("src") !== src) mapFrame.setAttribute("src", src);
+    }
   }
   // Optional direct links from the admin panel replace the defaults.
   const externalLink = (name, url) => {

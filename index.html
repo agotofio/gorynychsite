@@ -35,8 +35,8 @@
 
     <!-- Playfair Display and Manrope include Cyrillic; Cinzel is used only for the Latin brand name. -->
     <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="fonts.css?v=20261104">
-    <link rel="stylesheet" href="styles.css?v=20261104">
+    <link rel="stylesheet" href="fonts.css?v=20261206">
+    <link rel="stylesheet" href="styles.css?v=20261206">
 
     <script type="application/ld+json">
     {
@@ -116,7 +116,7 @@
               <svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>
               <span data-i18n="bookTable">Забронювати стіл</span>
             </a>
-            <a class="quick-action" data-venue-link="map" href="https://www.google.com/maps/search/?api=1&amp;query=Art-Pub%20Gorynych%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%B3%D0%B8%2C%20104%2C%20%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B3%D1%96%D0%B2" target="_blank" rel="noreferrer">
+            <a class="quick-action" href="#location">
               <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
               <span data-i18n="route">Маршрут</span>
             </a>
@@ -584,6 +584,32 @@
       </div>
     </main>
 
+    <section class="location" id="location" aria-labelledby="location-heading">
+      <div class="location-info">
+        <p class="eyebrow" data-i18n="locationEyebrow">Як нас знайти</p>
+        <h2 id="location-heading" data-i18n="locationTitle">Ми на карті</h2>
+        <dl class="location-facts">
+          <div><dt data-i18n="addressLabel">Адреса</dt><dd><span data-venue="city">Чернігів</span>, <span data-venue="address">просп. Перемоги, 104</span></dd></div>
+          <div><dt data-i18n="hoursLabel">Години роботи</dt><dd><span data-i18n="daily">Щодня</span> <span data-venue="hours">11:00–23:00</span></dd></div>
+          <div><dt data-i18n="phoneLabel">Телефон</dt><dd><a href="tel:+380990639544" data-venue="phone">+380 99 063 9544</a></dd></div>
+        </dl>
+        <div class="quick-actions">
+          <a class="quick-action quick-action-primary" data-venue-link="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Art-Pub%20Gorynych%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%B3%D0%B8%2C%20104%2C%20%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B3%D1%96%D0%B2" target="_blank" rel="noreferrer">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg>
+            <span data-i18n="buildRoute">Прокласти маршрут</span>
+          </a>
+          <a class="quick-action" data-venue-link="map" href="https://www.google.com/maps/search/?api=1&amp;query=Art-Pub%20Gorynych%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%B3%D0%B8%2C%20104%2C%20%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B3%D1%96%D0%B2" target="_blank" rel="noreferrer">
+            <span data-i18n="openInMaps">Відкрити в Google Maps</span>
+          </a>
+        </div>
+      </div>
+      <div class="location-map">
+        <iframe id="venueMap" title="Карта: Art-Pub Gorynych, просп. Перемоги, 104, Чернігів" data-i18n-title="mapTitle"
+          src="https://maps.google.com/maps?q=Art-Pub%20Gorynych%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF.%20%D0%9F%D0%B5%D1%80%D0%B5%D0%BC%D0%BE%D0%B3%D0%B8%2C%20104%2C%20%D0%A7%D0%B5%D1%80%D0%BD%D1%96%D0%B3%D1%96%D0%B2&amp;hl=uk&amp;z=16&amp;output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </section>
+
     <footer class="footer">
       <div class="footer-brand">
         <strong>Art-Pub Gorynych</strong>
@@ -604,6 +630,6 @@
       <div class="modal-dialog" id="itemModalDialog"></div>
     </div>
 
-    <script src="script.js?v=20261104"></script>
+    <script src="script.js?v=20261206"></script>
   </body>
 </html>
