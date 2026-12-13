@@ -61,8 +61,6 @@ const I18N = {
     filterAll: "Все меню",
     filterFood: "Страви",
     filterDrinks: "Бар",
-    filterPhoto: "З фото",
-    filterUnder200: "До 200 ₴",
     filterCompany: "На компанію",
     filterBeer: "До пива",
     filterCocktails: "Коктейлі",
@@ -132,8 +130,6 @@ const I18N = {
     filterAll: "Full menu",
     filterFood: "Food",
     filterDrinks: "Bar",
-    filterPhoto: "With photo",
-    filterUnder200: "Under 200 ₴",
     filterCompany: "To share",
     filterBeer: "With beer",
     filterCocktails: "Cocktails",
@@ -366,8 +362,6 @@ function itemMatchesFilterValue(filter, category, item) {
   if (filter === "all") return true;
   if (filter === "food") return category.type === "food";
   if (filter === "drinks") return category.type === "drinks";
-  if (filter === "photo") return Boolean(item.image);
-  if (filter === "under-200") return getPriceNumbers(item.price).some((price) => price <= 200);
   if (filter === "for-company") return (item.tags || []).includes("for-company");
   if (filter === "beer") return category.type === "food" && (item.tags || []).includes("beer-snack");
   if (filter === "cocktails") return (item.tags || []).includes("cocktail");
@@ -1445,6 +1439,7 @@ function renderMenuUpdatedDate() {
 
 function updateBackToTop() {
   els.backToTop.hidden = window.scrollY < 520;
+  document.querySelector(".topbar").classList.toggle("is-scrolled", window.scrollY > 4);
 }
 
 function registerOfflineCache() {

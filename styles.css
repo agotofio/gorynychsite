@@ -119,9 +119,12 @@ body::after { right: -20px; transform: translateY(-50%) scaleX(-1); }
   justify-content: space-between;
   gap: 12px;
   padding: max(10px, env(safe-area-inset-top)) max(var(--gutter-right), calc((100% - var(--page-max)) / 2 + var(--gutter))) 10px max(var(--gutter-left), calc((100% - var(--page-max)) / 2 + var(--gutter)));
-  background: #14110d;
-  border-bottom: 1px solid var(--line);
+  /* Blends into the page at the top; gets a plain backdrop only once the menu scrolls under it. */
+  background: transparent;
+  transition: background-color 0.2s ease;
 }
+
+.topbar.is-scrolled { background: #14120e; } /* same as the sticky category bar below it */
 
 .brand {
   display: inline-flex;
@@ -174,9 +177,9 @@ body::after { right: -20px; transform: translateY(-50%) scaleX(-1); }
   min-width: 44px;
   min-height: 44px;
   padding: 8px 13px;
-  border: 1px solid rgba(255, 249, 236, 0.16);
+  border: 0;
   border-radius: var(--radius-sm);
-  background: rgba(255, 249, 236, 0.05);
+  background: transparent;
   font-size: 0.86rem;
   font-weight: 600;
   white-space: nowrap;
@@ -844,7 +847,8 @@ h1 {
 
 @media (hover: hover) and (pointer: fine) {
   .menu-item:hover { background: var(--card-hover); border-color: rgba(200, 151, 63, 0.4); }
-  .toplinks a:hover, .quick-action:not(.quick-action-primary):hover { border-color: var(--gold); background: rgba(200, 151, 63, 0.12); }
+  .toplinks a:hover { background: rgba(200, 151, 63, 0.12); }
+  .quick-action:not(.quick-action-primary):hover { border-color: var(--gold); background: rgba(200, 151, 63, 0.12); }
   .quick-action-primary:hover { background: #f0c86c; }
   .quick-tabs button:not(:disabled):not(.active):hover { border-color: var(--gold); }
   .section-nav button:not(.active):hover { background: rgba(255, 255, 255, 0.05); }
@@ -1068,9 +1072,9 @@ h1 {
   min-width: 44px;
   min-height: 44px;
   padding: 0 10px;
-  border: 1px solid rgba(255, 249, 236, 0.16);
+  border: 0;
   border-radius: var(--radius-sm);
-  background: rgba(255, 249, 236, 0.05);
+  background: transparent;
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -1229,7 +1233,7 @@ body.has-order-bar .footer { padding-bottom: 22px; }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .lang-switch:hover { border-color: var(--gold); background: rgba(200, 151, 63, 0.12); }
+  .lang-switch:hover { background: rgba(200, 151, 63, 0.12); }
   .order-add:not(.has-qty):hover, .order-step:hover { border-color: var(--gold-bright); background: rgba(200, 151, 63, 0.2); }
   .order-bar:hover { background: #f0c86c; }
 }
