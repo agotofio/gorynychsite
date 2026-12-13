@@ -91,22 +91,20 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .noscript-message a { color: var(--gold-bright); font-weight: 700; }
 
-/* Side emblems stay fixed behind the page content on every screen size. */
-body::before,
-body::after {
+/* One large gold-outlined emblem stays fixed in the middle, behind all content. */
+body::before {
   content: "";
   position: fixed;
   top: 50%;
+  left: 50%;
   z-index: 0;
-  width: clamp(150px, 18vw, 320px);
+  width: min(92vw, 88vh, 980px);
   aspect-ratio: 1;
-  background: url("assets/decor/dragon-emblem.webp") center / contain no-repeat;
-  opacity: 0.24;
+  background: url("assets/decor/dragon-outline.webp") center / contain no-repeat;
+  opacity: 0.16;
   pointer-events: none;
-  transform: translateY(-50%);
+  transform: translate(-50%, -50%);
 }
-body::before { left: -20px; }
-body::after { right: -20px; transform: translateY(-50%) scaleX(-1); }
 
 /* ---------- Topbar ---------- */
 
@@ -1272,7 +1270,7 @@ body.has-order-bar .footer { padding-bottom: 22px; }
 
 @media print {
   body { color: #000; background: #fff; }
-  body::before, body::after,
+  body::before,
   .topbar, .photo-strip, .controls, .section-nav, .quick-actions, .back-to-top, .modal, .intro-dragon-watermark, .order-bar, .item-order, .open-status { display: none !important; }
   .intro { padding: 0 0 12px; grid-template-columns: 1fr; }
   .intro-copy { padding: 0; background: none; border: 0; color: #000; }
