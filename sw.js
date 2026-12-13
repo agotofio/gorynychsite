@@ -1,9 +1,9 @@
-const CACHE_NAME = "gorynych-menu-2026-12-13";
+const CACHE_NAME = "gorynych-menu-2026-12-13b";
 const APP_SHELL = [
   "./",
-  "./fonts.css?v=20261213",
-  "./styles.css?v=20261213",
-  "./script.js?v=20261213",
+  "./fonts.css?v=20261213b",
+  "./styles.css?v=20261213b",
+  "./script.js?v=20261213b",
   "./data/menu.json",
   "./data/menu.en.json",
   "./assets/fonts/manrope-cyrillic-wght-normal.woff2",

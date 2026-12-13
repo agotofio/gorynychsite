@@ -44,7 +44,6 @@ const I18N = {
     instagramLabel: "Instagram Art-Pub Gorynych (відкриється в новій вкладці)",
     switchLang: "Switch to English",
     eyebrow: "Меню ресторану",
-    pricesShort: "ціни у грн",
     bookTable: "Забронювати стіл",
     route: "Маршрут",
     review: "Відгук у Google",
@@ -68,7 +67,6 @@ const I18N = {
     resetFilters: "Скинути",
     categoriesLabel: "Категорії меню",
     itemsLabel: "Позиції меню",
-    pricesNote: "Ціни у гривнях.",
     backToTop: "Повернутися нагору",
     callAria: "Зателефонувати",
     openUntil: "Відчинено до {time}",
@@ -93,7 +91,6 @@ const I18N = {
     errorCorrupt: "Дані меню пошкоджені. Спробуйте оновити сторінку.",
     errorEmpty: "У файлі меню немає доступних позицій.",
     errorNetwork: "Перевірте з'єднання з інтернетом і спробуйте ще раз.",
-    menuUpdated: "Меню оновлено {date}",
     myOrder: "Моє замовлення",
     orderAdd: "Додати до замовлення",
     orderLess: "Прибрати одну",
@@ -113,7 +110,6 @@ const I18N = {
     instagramLabel: "Art-Pub Gorynych on Instagram (opens in a new tab)",
     switchLang: "Перейти на українську",
     eyebrow: "Restaurant menu",
-    pricesShort: "prices in UAH",
     bookTable: "Book a table",
     route: "Directions",
     review: "Google review",
@@ -137,7 +133,6 @@ const I18N = {
     resetFilters: "Reset",
     categoriesLabel: "Menu sections",
     itemsLabel: "Menu items",
-    pricesNote: "Prices in Ukrainian hryvnias (UAH).",
     backToTop: "Back to top",
     callAria: "Call",
     openUntil: "Open until {time}",
@@ -162,7 +157,6 @@ const I18N = {
     errorCorrupt: "The menu data is damaged. Please reload the page.",
     errorEmpty: "The menu has no available items.",
     errorNetwork: "Check your internet connection and try again.",
-    menuUpdated: "Menu updated {date}",
     myOrder: "My order",
     orderAdd: "Add to order",
     orderLess: "Remove one",
@@ -279,7 +273,6 @@ const els = {
   search: document.getElementById("menuSearch"),
   searchClear: document.getElementById("searchClear"),
   searchStatus: document.getElementById("searchStatus"),
-  menuUpdated: document.getElementById("menuUpdated"),
   resetFilters: document.getElementById("resetFilters"),
   backToTop: document.getElementById("backToTop"),
   brand: document.querySelector(".brand"),
@@ -1425,18 +1418,6 @@ function applyVenueInfo(meta = {}) {
   }
 }
 
-function renderMenuUpdatedDate() {
-  const updated = menu?.meta?.updated;
-  if (!els.menuUpdated || !updated) return;
-
-  const date = new Date(`${updated}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return;
-
-  els.menuUpdated.textContent = t("menuUpdated", {
-    date: new Intl.DateTimeFormat(lang === "en" ? "en-GB" : "uk-UA", { day: "numeric", month: "long", year: "numeric" }).format(date),
-  }); // uk-UA dates already end with "р."
-}
-
 function updateBackToTop() {
   els.backToTop.hidden = window.scrollY < 520;
   document.querySelector(".topbar").classList.toggle("is-scrolled", window.scrollY > 4);
@@ -1472,7 +1453,6 @@ async function init() {
 
 function renderMenuInterface() {
   applyVenueInfo(menu.meta);
-  renderMenuUpdatedDate();
   renderOpenStatus();
   renderSections();
   renderOrderBar();

@@ -841,7 +841,6 @@ h1 {
 .footer-brand strong { font-family: var(--brand); color: var(--gold-bright); }
 .footer-links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-weight: 700; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
-.footer-note { flex: 1 0 100%; color: var(--muted); font-size: 0.8rem; }
 
 /* ---------- Hover only on real pointers (no stuck states after a tap) ---------- */
 
@@ -976,7 +975,6 @@ h1 {
 
   /* Extra bottom room so the round "back to top" button never covers the note. */
   .footer { flex-direction: column; align-items: flex-start; padding-bottom: max(76px, calc(env(safe-area-inset-bottom) + 64px)); }
-  .footer-note { flex-basis: auto; }
 
   /* Quick view: bottom sheet */
   .modal { align-items: end; padding: 0; }
