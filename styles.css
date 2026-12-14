@@ -214,25 +214,11 @@ main {
   align-content: center;
   justify-items: start;
   gap: 14px;
-  padding: 30px;
-  overflow: hidden;
-  background: linear-gradient(150deg, rgba(168, 64, 42, 0.28), transparent 50%), var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  /* No card of its own: the intro sits straight on the page background. */
+  padding: 12px 0;
 }
 
-.intro-copy > :not(.intro-dragon-watermark) { position: relative; z-index: 1; }
-
-.intro-dragon-watermark {
-  position: absolute;
-  top: 50%;
-  right: -36px;
-  width: 210px;
-  height: 210px;
-  opacity: 0.13;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
+.intro-copy > * { position: relative; z-index: 1; }
 
 .eyebrow {
   color: var(--gold-bright);
@@ -273,9 +259,9 @@ h1 {
   gap: 8px;
   min-height: 44px;
   padding: 9px 16px;
-  border: 1px solid rgba(200, 151, 63, 0.42);
+  border: 0;
   border-radius: var(--radius-sm);
-  background: rgba(200, 151, 63, 0.08);
+  background: rgba(200, 151, 63, 0.12);
   font-size: 0.9rem;
   font-weight: 700;
   transition: background 0.2s ease, border-color 0.2s ease;
@@ -283,7 +269,6 @@ h1 {
 
 .quick-action-primary {
   color: #241a0c;
-  border-color: var(--gold-bright);
   background: var(--gold-bright);
 }
 
@@ -851,7 +836,7 @@ h1 {
 @media (hover: hover) and (pointer: fine) {
   .menu-item:hover { background: var(--card-hover); border-color: rgba(200, 151, 63, 0.4); }
   .toplinks a:hover { background: rgba(200, 151, 63, 0.12); }
-  .quick-action:not(.quick-action-primary):hover { border-color: var(--gold); background: rgba(200, 151, 63, 0.12); }
+  .quick-action:not(.quick-action-primary):hover { background: rgba(200, 151, 63, 0.2); }
   .quick-action-primary:hover { background: #f0c86c; }
   .quick-tabs button:not(:disabled):not(.active):hover { border-color: var(--gold); }
   .section-nav button:not(.active):hover { background: rgba(255, 255, 255, 0.05); }
@@ -942,8 +927,7 @@ h1 {
   .toplinks a span { display: none; }
 
   .intro { gap: 10px; padding-top: 12px; padding-bottom: 12px; }
-  .intro-copy { gap: 9px; padding: 16px; }
-  .intro-dragon-watermark { width: 130px; height: 130px; right: -24px; top: 56px; transform: none; }
+  .intro-copy { gap: 9px; padding: 4px 0; }
   .eyebrow { font-size: 0.66rem; }
   .intro-meta { font-size: 0.82rem; }
   .quick-actions { width: 100%; }
@@ -1026,8 +1010,7 @@ h1 {
   .topbar { position: static; }
   .section-nav { top: 0; }
   .intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
-  .intro-copy { padding: 14px 16px; gap: 7px; }
-  .intro-dragon-watermark { display: none; }
+  .intro-copy { padding: 4px 0; gap: 7px; }
   .photo-strip {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1277,7 +1260,7 @@ body.has-order-bar .footer { padding-bottom: 22px; }
 @media print {
   body { color: #000; background: #fff; }
   body::before,
-  .topbar, .photo-strip, .controls, .section-nav, .quick-actions, .back-to-top, .modal, .intro-dragon-watermark, .order-bar, .item-order, .open-status { display: none !important; }
+  .topbar, .photo-strip, .controls, .section-nav, .quick-actions, .back-to-top, .modal, .order-bar, .item-order, .open-status { display: none !important; }
   .intro { padding: 0 0 12px; grid-template-columns: 1fr; }
   .intro-copy { padding: 0; background: none; border: 0; color: #000; }
   .intro-meta, .eyebrow, .section-head p, .item-desc, .item-meta, .item-price, .price-part small, .section-head h2 { color: #000; }
