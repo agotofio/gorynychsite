@@ -120,7 +120,7 @@ body::before {
   z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   padding: max(10px, env(safe-area-inset-top)) max(var(--gutter-right), calc((100% - var(--page-max)) / 2 + var(--gutter))) 10px max(var(--gutter-left), calc((100% - var(--page-max)) / 2 + var(--gutter)));
   /* Blends into the page at the top; gets a plain backdrop only once the menu scrolls under it. */
@@ -130,46 +130,6 @@ body::before {
 
 .topbar.is-scrolled { background: #14120e; } /* same as the sticky category bar below it */
 
-.brand {
-  display: inline-flex;
-  align-items: center;
-  min-width: 0;
-  min-height: 44px;
-  gap: 12px;
-  border-radius: var(--radius-sm);
-}
-
-.brand img {
-  flex: 0 0 auto;
-  width: 46px;
-  height: 46px;
-  object-fit: contain;
-  padding: 2px;
-  background: var(--ink);
-  border-radius: 50%;
-}
-
-.brand > span { display: grid; min-width: 0; gap: 2px; }
-
-.brand strong {
-  font-family: var(--brand);
-  font-weight: 600;
-  font-size: 1.08rem;
-  line-height: 1.15;
-  letter-spacing: 0.03em;
-  color: var(--gold-bright);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.brand small {
-  color: var(--ink-dim);
-  font-size: 0.76rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 
 .toplinks { display: flex; flex: 0 0 auto; gap: 8px; }
 
@@ -203,7 +163,7 @@ main {
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(380px, 0.8fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   padding: 24px var(--gutter-right) 18px var(--gutter-left);
 }
@@ -219,6 +179,19 @@ main {
 }
 
 .intro-copy > * { position: relative; z-index: 1; }
+
+/* The venue logo sits beside the page title instead of in the header. */
+.intro-title { display: flex; align-items: center; gap: 16px; }
+
+.intro-logo {
+  flex: 0 0 auto;
+  width: clamp(60px, 4vw + 44px, 88px);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 3px;
+  background: var(--ink);
+  border-radius: 50%;
+}
 
 .eyebrow {
   color: var(--gold-bright);
@@ -272,24 +245,6 @@ h1 {
   background: var(--gold-bright);
 }
 
-.photo-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  min-height: 250px;
-}
-
-.photo-strip picture { display: block; min-width: 0; position: relative; }
-
-.photo-strip img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: var(--radius);
-  background: var(--card);
-}
 
 /* ---------- Controls ---------- */
 
@@ -853,8 +808,6 @@ h1 {
 /* ---------- Tablets and small laptops: category sidebar becomes a chip bar ---------- */
 
 @media (max-width: 1100px) {
-  .intro { grid-template-columns: minmax(0, 1fr); }
-  .photo-strip { min-height: 0; height: clamp(130px, 22vw, 210px); }
 
   .controls {
     position: static;
@@ -918,10 +871,6 @@ h1 {
   :root { --gutter: 14px; }
 
   .topbar { padding-top: max(8px, env(safe-area-inset-top)); padding-bottom: 8px; }
-  .brand { gap: 9px; }
-  .brand img { width: 40px; height: 40px; }
-  .brand strong { font-size: 0.95rem; }
-  .brand small { font-size: 0.7rem; }
   .toplinks { gap: 6px; }
   .toplinks a { padding: 0; }
   .toplinks a span { display: none; }
@@ -932,21 +881,6 @@ h1 {
   .intro-meta { font-size: 0.82rem; }
   .quick-actions { width: 100%; }
   .quick-action { flex: 1 1 0; padding: 8px 10px; font-size: 0.88rem; white-space: nowrap; }
-
-  /* One swipeable row keeps the photos without pushing the menu off-screen. */
-  .photo-strip {
-    display: flex;
-    height: 118px;
-    gap: 6px;
-    margin: 0 calc(-1 * var(--gutter-right)) 0 calc(-1 * var(--gutter-left));
-    padding: 0 var(--gutter-right) 0 var(--gutter-left);
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-    scroll-padding-inline: var(--gutter-left);
-  }
-  .photo-strip::-webkit-scrollbar { display: none; }
-  .photo-strip picture { flex: 0 0 150px; scroll-snap-align: start; }
 
   .controls { padding-top: 10px; padding-bottom: 10px; }
 
@@ -988,14 +922,10 @@ h1 {
 }
 
 @media (max-width: 370px) {
-  .brand small { display: none; }
-  .brand strong { white-space: normal; }
   .menu-item { grid-template-columns: 78px minmax(0, 1fr); }
 }
 
 @media (max-width: 300px) {
-  .brand strong { white-space: normal; font-size: 0.85rem; }
-  .brand img { display: none; }
   .menu-item { grid-template-columns: minmax(0, 1fr); }
   .item-photo-wrap { height: 120px; }
 }
@@ -1009,17 +939,7 @@ h1 {
 @media (max-height: 500px) {
   .topbar { position: static; }
   .section-nav { top: 0; }
-  .intro { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
   .intro-copy { padding: 4px 0; gap: 7px; }
-  .photo-strip {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    height: auto;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-  }
-  .photo-strip picture:nth-child(n + 3) { display: none; }
 
   .modal { align-items: center; padding: 8px max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left)); }
   .modal-dialog,
@@ -1230,15 +1150,10 @@ body.has-order-bar .footer { padding-bottom: 22px; }
   .is-signature .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .order-add, .order-step { width: 38px; height: 38px; }
 
-  /* Three header buttons: narrower ones leave room for the whole venue name. */
   .toplinks { gap: 4px; }
   .toplinks a, .lang-switch { min-width: 40px; padding: 0; }
-  .brand strong { font-size: 0.9rem; letter-spacing: 0; }
 }
 
-@media (max-width: 370px) {
-  .brand strong { font-size: 0.84rem; }
-}
 
 @media (max-width: 330px) {
   .is-signature .items-grid { grid-template-columns: minmax(0, 1fr); }
@@ -1260,7 +1175,7 @@ body.has-order-bar .footer { padding-bottom: 22px; }
 @media print {
   body { color: #000; background: #fff; }
   body::before,
-  .topbar, .photo-strip, .controls, .section-nav, .quick-actions, .back-to-top, .modal, .order-bar, .item-order, .open-status { display: none !important; }
+  .topbar, .controls, .section-nav, .quick-actions, .back-to-top, .modal, .order-bar, .item-order, .open-status { display: none !important; }
   .intro { padding: 0 0 12px; grid-template-columns: 1fr; }
   .intro-copy { padding: 0; background: none; border: 0; color: #000; }
   .intro-meta, .eyebrow, .section-head p, .item-desc, .item-meta, .item-price, .price-part small, .section-head h2 { color: #000; }

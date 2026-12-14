@@ -35,8 +35,8 @@
 
     <!-- Playfair Display and Manrope include Cyrillic; Cinzel is used only for the Latin brand name. -->
     <link rel="preload" href="assets/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="fonts.css?v=20261214b">
-    <link rel="stylesheet" href="styles.css?v=20261214b">
+    <link rel="stylesheet" href="fonts.css?v=20261214c">
+    <link rel="stylesheet" href="styles.css?v=20261214c">
 
     <script type="application/ld+json">
     {
@@ -79,13 +79,6 @@
     </svg>
 
     <header class="topbar">
-      <a class="brand" href="#menuStart" aria-label="Art-Pub Gorynych — на початок меню" data-i18n-label="homeLabel">
-        <img src="assets/brand/gorynych-logo-128.webp" alt="" width="46" height="46">
-        <span>
-          <strong>Art-Pub Gorynych</strong>
-          <small><span data-venue="city">Чернігів</span> · <span data-venue="address">просп. Перемоги, 104</span></small>
-        </span>
-      </a>
       <nav class="toplinks" aria-label="Контакти" data-i18n-label="contactsLabel">
         <button type="button" class="lang-switch" id="langSwitch" lang="en" aria-label="Switch to English">EN</button>
         <a href="tel:+380990639544" aria-label="Зателефонувати: +380 99 063 9544">
@@ -103,7 +96,10 @@
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
           <p class="eyebrow" data-i18n="eyebrow">Меню ресторану</p>
-          <h1 id="page-title">Art-Pub Gorynych</h1>
+          <div class="intro-title">
+            <img class="intro-logo" src="assets/brand/gorynych-logo-128.webp" srcset="assets/brand/gorynych-logo-128.webp 128w, assets/brand/gorynych-logo.webp 640w" sizes="88px" alt="" width="88" height="88">
+            <h1 id="page-title">Art-Pub Gorynych</h1>
+          </div>
           <p class="intro-meta">
             <span data-venue="hours">11:00–23:00</span>
             <span data-venue="address">просп. Перемоги, 104</span>
@@ -123,28 +119,6 @@
               <span data-i18n="review">Відгук у Google</span>
             </a>
           </div>
-        </div>
-        <div class="photo-strip" role="group" aria-label="Фото страв" data-i18n-label="photosLabel">
-          <picture>
-            <source media="(max-width: 1100px)" srcset="assets/dishes/thumbs/img_3568.avif" type="image/avif">
-            <source srcset="assets/dishes/img_3568.webp" type="image/webp">
-            <img src="assets/dishes/img_3568.jpg" alt="Фірмовий бургер «Горинич»" data-i18n-alt="altBurger" fetchpriority="high" width="1000" height="1000">
-          </picture>
-          <picture>
-            <source media="(max-width: 1100px)" srcset="assets/dishes/thumbs/img_8073.avif" type="image/avif">
-            <source srcset="assets/dishes/img_8073.webp" type="image/webp">
-            <img src="assets/dishes/img_8073.jpg" alt="Дошка на компанію" data-i18n-alt="altBoard" width="1000" height="1000">
-          </picture>
-          <picture>
-            <source media="(max-width: 1100px)" srcset="assets/dishes/thumbs/img_4672.avif" type="image/avif">
-            <source srcset="assets/dishes/img_4672.webp" type="image/webp">
-            <img src="assets/dishes/img_4672.jpg" alt="Асорті морепродуктів" data-i18n-alt="altSeafood" loading="lazy" width="1000" height="1000">
-          </picture>
-          <picture>
-            <source media="(max-width: 1100px)" srcset="assets/dishes/thumbs/img_0193.avif" type="image/avif">
-            <source srcset="assets/dishes/img_0193.webp" type="image/webp">
-            <img src="assets/dishes/img_0193.jpg" alt="Каре ягняти" data-i18n-alt="altLamb" loading="lazy" width="960" height="720">
-          </picture>
         </div>
       </section>
 
@@ -599,6 +573,6 @@
       <div class="modal-dialog" id="itemModalDialog"></div>
     </div>
 
-    <script src="script.js?v=20261214b"></script>
+    <script src="script.js?v=20261214c"></script>
   </body>
 </html>
