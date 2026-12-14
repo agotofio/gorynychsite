@@ -39,7 +39,6 @@ const I18N = {
     metaTitle: "Art-Pub Gorynych | Меню — Чернігів, просп. Перемоги, 104",
     metaDescription: "Меню Art-Pub Gorynych у Чернігові: страви з мангалу, закуски, салати, дошки на компанію, пиво, вина, коктейлі та фірмові наливки. Перегляньте ціни онлайн.",
     skipLink: "Перейти до меню",
-    homeLabel: "Art-Pub Gorynych — на початок меню",
     contactsLabel: "Контакти",
     instagramLabel: "Instagram Art-Pub Gorynych (відкриється в новій вкладці)",
     switchLang: "Switch to English",
@@ -47,11 +46,6 @@ const I18N = {
     bookTable: "Забронювати стіл",
     route: "Маршрут",
     review: "Відгук у Google",
-    photosLabel: "Фото страв",
-    altBurger: "Фірмовий бургер «Горинич»",
-    altBoard: "Дошка на компанію",
-    altSeafood: "Асорті морепродуктів",
-    altLamb: "Каре ягняти",
     controlsLabel: "Пошук і фільтри меню",
     searchLabel: "Пошук у меню",
     searchPlaceholder: "Пошук: страва, інгредієнт",
@@ -105,7 +99,6 @@ const I18N = {
     metaTitle: "Art-Pub Gorynych | Menu — Chernihiv, 104 Peremohy Ave",
     metaDescription: "Art-Pub Gorynych menu in Chernihiv: charcoal grill, starters, salads, boards to share, beer, wine, cocktails and house infusions. See prices online.",
     skipLink: "Skip to menu",
-    homeLabel: "Art-Pub Gorynych — back to the top of the menu",
     contactsLabel: "Contacts",
     instagramLabel: "Art-Pub Gorynych on Instagram (opens in a new tab)",
     switchLang: "Перейти на українську",
@@ -113,11 +106,6 @@ const I18N = {
     bookTable: "Book a table",
     route: "Directions",
     review: "Google review",
-    photosLabel: "Dish photos",
-    altBurger: "Gorynych signature burger",
-    altBoard: "Board to share",
-    altSeafood: "Seafood platter",
-    altLamb: "Rack of lamb",
     controlsLabel: "Menu search and filters",
     searchLabel: "Search the menu",
     searchPlaceholder: "Search: dish, ingredient",
@@ -275,7 +263,6 @@ const els = {
   searchStatus: document.getElementById("searchStatus"),
   resetFilters: document.getElementById("resetFilters"),
   backToTop: document.getElementById("backToTop"),
-  brand: document.querySelector(".brand"),
   quickTabs: [...document.querySelectorAll(".quick-tabs button[data-filter]")],
   modal: document.getElementById("itemModal"),
   modalDialog: document.getElementById("itemModalDialog"),
@@ -1179,10 +1166,6 @@ els.searchClear.addEventListener("click", () => {
 });
 
 els.resetFilters.addEventListener("click", () => resetMenuView());
-els.brand.addEventListener("click", (event) => {
-  event.preventDefault();
-  resetMenuView();
-});
 
 els.quickTabs.forEach((button) => {
   button.addEventListener("click", () => {
