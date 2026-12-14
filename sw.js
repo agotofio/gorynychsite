@@ -1,9 +1,9 @@
-const CACHE_NAME = "gorynych-menu-2026-12-14";
+const CACHE_NAME = "gorynych-menu-2026-12-14b";
 const APP_SHELL = [
   "./",
-  "./fonts.css?v=20261214",
-  "./styles.css?v=20261214",
-  "./script.js?v=20261214",
+  "./fonts.css?v=20261214b",
+  "./styles.css?v=20261214b",
+  "./script.js?v=20261214b",
   "./data/menu.json",
   "./data/menu.en.json",
   "./assets/fonts/manrope-cyrillic-wght-normal.woff2",
@@ -13,7 +13,6 @@ const APP_SHELL = [
   "./assets/fonts/cinzel-latin-600-normal.woff2",
   "./manifest.webmanifest",
   "./assets/brand/gorynych-logo-128.webp",
-  "./assets/decor/dragon-emblem.webp",
   "./assets/decor/dragon-outline.webp",
 ];
 
