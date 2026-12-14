@@ -172,7 +172,8 @@ main {
   position: relative;
   display: grid;
   align-content: center;
-  justify-items: start;
+  justify-items: center;
+  text-align: center;
   gap: 14px;
   /* No card of its own: the intro sits straight on the page background. */
   padding: 12px 0;
@@ -181,7 +182,7 @@ main {
 .intro-copy > * { position: relative; z-index: 1; }
 
 /* The venue logo sits beside the page title instead of in the header. */
-.intro-title { display: flex; align-items: center; gap: 16px; }
+.intro-title { display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left; }
 
 .intro-logo {
   flex: 0 0 auto;
@@ -211,6 +212,7 @@ h1 {
 .intro-meta {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 2px 0;
   color: var(--ink-dim);
   font-size: 0.92rem;
@@ -223,7 +225,7 @@ h1 {
   color: var(--gold);
 }
 
-.quick-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.quick-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 2px; }
 
 .quick-action {
   display: inline-flex;
