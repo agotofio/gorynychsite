@@ -120,7 +120,7 @@ body::before {
   z-index: 20;
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 12px;
   padding: max(10px, env(safe-area-inset-top)) max(var(--gutter-right), calc((100% - var(--page-max)) / 2 + var(--gutter))) 10px max(var(--gutter-left), calc((100% - var(--page-max)) / 2 + var(--gutter)));
   /* Blends into the page at the top; gets a plain backdrop only once the menu scrolls under it. */
@@ -129,6 +129,30 @@ body::before {
 }
 
 .topbar.is-scrolled { background: #14120e; } /* same as the sticky category bar below it */
+
+/* Wordmark in the logo's lettering; appears once the page title has scrolled away
+   and takes the guest straight back to the top. */
+.topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--brand);
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--gold-bright);
+  background: linear-gradient(180deg, #f6dc98 0%, #e6b95c 45%, #b9832f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 1px 10px rgba(230, 185, 92, 0.18);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.topbar.is-scrolled .topbar-brand { opacity: 1; visibility: visible; }
 
 
 .toplinks { display: flex; flex: 0 0 auto; gap: 8px; }

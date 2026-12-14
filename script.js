@@ -1461,6 +1461,11 @@ els.langSwitch.addEventListener("click", () => setLanguage(lang === "en" ? "uk" 
 setInterval(() => { if (menu) renderOpenStatus(); }, 60000);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && menu) renderOpenStatus(); });
 
+document.getElementById("topbarBrand").addEventListener("click", (event) => {
+  event.preventDefault();
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "instant" : "smooth" });
+});
+
 els.backToTop.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "instant" : "smooth" });
 });
