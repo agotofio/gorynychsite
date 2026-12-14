@@ -98,13 +98,13 @@
     },
     {
       "id": "grill",
-      "name": "Блюда із м’яса",
+      "name": "Страви з м’яса",
       "note": "Мангал меню",
       "type": "food",
       "items": [
         {
           "id": "grill-shashlyk-iz-svynyny",
-          "name": "Шашлик із свинини",
+          "name": "Шашлик зі свинини",
           "weight": "200 г",
           "price": "275",
           "type": "food",
@@ -145,7 +145,7 @@
         },
         {
           "id": "grill-liulia-kebab-iz-svynyny",
-          "name": "Люля-кебаб із свинини",
+          "name": "Люля-кебаб зі свинини",
           "weight": "200 г",
           "price": "230",
           "type": "food",
@@ -164,7 +164,7 @@
         },
         {
           "id": "grill-steik-iz-svyniachoho-oshyika",
-          "name": "Стейк із свинячого ошийка",
+          "name": "Стейк зі свинячого ошийка",
           "weight": "200 г",
           "price": "310",
           "type": "food",
@@ -235,7 +235,7 @@
     },
     {
       "id": "fish",
-      "name": "Страви із риби",
+      "name": "Страви з риби",
       "note": "Мангал меню",
       "type": "food",
       "items": [
@@ -1006,14 +1006,17 @@
         },
         {
           "id": "soups-sup-lapsha-z-frykadelkamy",
-          "name": "Суп-лапша з фрикадельками",
+          "name": "Суп-локшина з фрикадельками",
           "weight": "300 г",
           "price": "110",
           "type": "food",
           "image": "img_0658",
           "imgW": 960,
           "imgH": 720,
-          "menuSource": "Фото 7 · друковане меню"
+          "menuSource": "Фото 7 · друковане меню",
+          "aliases": [
+            "суп-лапша"
+          ]
         },
         {
           "id": "soups-solianka",
